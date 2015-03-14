@@ -11,7 +11,7 @@ LiteDB use 2 special collections to split files in 1Mb each chunck.
     mimeType: "image/jpg",
     length: { $numberLong: "2340000" },
     uploadDate: { $date: "2015-01-01T00:00:00Z" },
-    metadata: { key: "value" }
+    metadata: { "key1": "value1", "key2": "value2" }
 }
 ```
 
@@ -26,28 +26,26 @@ LiteDB use 2 special collections to split files in 1Mb each chunck.
     _id: "my-photo\00002",
     data: { $binary: "pGaGhlcmUuLi4 ... VHlwZSAob3Igc" }
 }
-...
+{
+   ...
+}
 ```
 
-### How use FileStorage
-
-Each file in FileStorage are identified by an `_id`. This `_id` must be a string value, with folling rules:
+Each file in `FileStorage` are identified by an `_id`. This `_id` must be a string value, with folling rules:
 
 - Starts with a letter, number, `_`, `-`, `$`, `@`, `!`, `+`, `%`, `;` or `.`
 - If contains a `/`, must be sequence with chars above 
 
 To better organize many files, you can use `_id` as a `directory/file_id`. This will be a great solution to quick find all files in a directory using `Find` method.
 
-`$/photos/2014/picture-01.jpg`
+Example: `$/photos/2014/picture-01.jpg`
 
-### FileStorage API
-
-To access files, FileStorage collection contains simple methods like:
+To access files, `FileStorage` collection contains simple methods like:
 
 - `Upload`: Send file or stream to database. Can be used with file or `Stream`
 - `SetMetadata`: Update a stored file metadata. This method doesn't change data bytes, affect only `_files.metadata`
 - `Download`: Get your file from database.
-- `Delete`: Delete a file reference and data chunks
+- `Delete`: Delete a file reference and all data chunks
 - `Find`: Find one or many files in `_files` collection. Returns `LiteFileInfo` class, that can be download data after.
 
 ```C#
@@ -72,3 +70,7 @@ using(var stream = file.OpenRead())
 // Find all files references in a "directory"
 var files = db.FileStoage.Find("$/photos/2014/");
 ```
+
+`FileStorage` do not support transaction. The reason for that is to avoid put all file in memory before store in disk. Transactions are used per chunck. Each uploaded chunck are in a single transaction.
+
+`FileStorage` keeps `_files.length` in `0` during `_chuncks` uploads. When all chuncks finish `FileStorage` updates `_files.length` to real data size. If you try to download a zero bytes length file, the uploaded file are corrupted. Corrupted files doesn't mean corrupt database. 

@@ -27,9 +27,9 @@ var schemelessCollection = db.GetCollection("customer"); // <T> is BsonDocument
 - No circular references allowed
 - Max of 20 deep inner classes
 - Class fields are not converted to document
-- `BsonMapper` use a global instance that cache mapping information for a better performance.
+- `BsonMapper` use a global instance that cache mapping information for a better performance. This instance is on `LiteDatabase.Mapper` property too.
 
-Basic .NET data type mapper:
+In addition of basic BSON data types, `BsonMapper` maps others .NET data types to BSON data type:
 
 |.NET Data Type            |BSON Data Type|
 |--------------------------|--------------|
@@ -38,18 +38,39 @@ Basic .NET data type mapper:
 |`Single`, `Decimal`       |Double        |
 |`Char`, `Enum`            |String        |
 |`IList<T>`                |Array         |
+|`T[]`                     |Array         |
+|`NameValueCollection`     |Document      |
 |`IDictionary<K,T>`        |Document      |
 
-- `Nullable<T>` values are accepted. If value is `null`, BSON data type is Null, otherwise, BSON value will be .NET then underlying type.
+- `Nullable<T>` are accepted. If value is `null`, BSON data type is Null, otherwise, BSON value will be .NET then underlying type.
 - For `IDictionary<K, T>`, `K` key must be `String` or simple data type (convertable using `Convert.ToString(..)`). 
 
-`BsonMapper` support some options
+#### Register a custom type
+
+You can register your own map function, using `RegisterType<T>` instance method. To register, you need create serialize/deserialize functions.
+
+```C#
+BsonMapper.Global.RegisterType<Uri>
+(
+    serialize: (uri) => uri.AbsoluteUri,
+    deserialize: (bson) => new Uri(bson.AsString)
+);
+```
+
+- Serialize functions pass a `<T>` object instance as input paramter and expect return a `BsonValue`
+- Deserialize function pass a `BsonValue` object as input paramter and except return a `<T>` value
+- `RegisterType` supports complex objects by using `BsonDocument` or `BsonArray` 
+
+
+#### Mapping options
+
+`BsonMapper` support some options:
 
 |Name                   |Default |Description                                                |
 |-----------------------|--------|-----------------------------------------------------------|
-|`SerializeNullValues`  |false   |If class property is `null` do not map in document result  |
-|`TrimWhitespace`       |true    |Trim string properties before map to document              |
-|`EmptyStringToNull`    |true    |Empty string conver to `null`                              |
+|`SerializeNullValues`  |false   |Serialize field if value is `null`                         |
+|`TrimWhitespace`       |true    |Trim strings properties before map to document             |
+|`EmptyStringToNull`    |true    |Empty string convert to `null`                             |
 |`ResolvePropertyName`  |(s) => s|A function to map property name to document field name     |
 
 `BsonMapper` offers 2 predefined functions to resolve property name: `UseCamelCase()` and `UseLowerCaseDelimiter("_")`.
@@ -66,20 +87,6 @@ var doc = BsonMapper.Global.ToDocument(new Customer { FirstName = "John" });
 
 var john = doc["first_name"];
 ```    
-    
-You can register your own map function, using `RegisterType<T>` instance method. To register, you need create serialize/deserialize functions.
-
-```C#
-BsonMapper.Global.RegisterType<Uri>
-(
-    serialize: (uri) => uri.AbsoluteUri,
-    deserialize: (bson) => new Uri(bson.AsString)
-);
-```
-
-- Serialize functions pass a `<T>` object instance as input paramter and expect return a `BsonValue`
-- Deserialize function pass a `BsonValue` object as input paramter and except return a `<T>` value
-- `RegisterType` supports complex objects by using `BsonDocument` or `BsonArray` 
 
 ### AutoId
 

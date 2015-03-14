@@ -1,4 +1,4 @@
-Documents in LiteDB are multiples key-value pairs. See below a JSON document example:
+LiteDB works store data as documents in collections. Documents in LiteDB are multiples key-value pairs. See below a JSON document example:
 
 ```JS
 {
@@ -11,8 +11,6 @@ Documents in LiteDB are multiples key-value pairs. See below a JSON document exa
 }
 ```
 
-The above fields have the following data types:
-
 - `_id` contains document primary key - an unique value in collection
 - `name` containts an embedded document with `first` and `last` fields
 - `age` contains a `Int32` value
@@ -21,7 +19,7 @@ The above fields have the following data types:
 - `phones` contains an array of `String`
 
 
-## BSON
+### BSON
 
 LiteDB store documents in BSON data format (BSON are Binary JSON). BSON is data file format to store complex data in a fast and simple way. It's used to write data in binary format. BSON supports more data types than JSON.
 
@@ -44,7 +42,7 @@ LiteDB use a subset of [BSON data types](http://bsonspec.org/spec.html). See all
 |DateTime  |`System.DateTime`                                           |
 |MaxValue  |-                                                           |
 
-## JSON Extended
+### JSON Extended
 
 To serialize a document to JSON, LiteDB use a extended version of JSON to not loose any BSON data type that not exists in JSON. Extended data type is represent as an embedded document, using inital `$` key and value as string.
 
@@ -70,7 +68,7 @@ var jsonString = JsonSerialize.Serialize(doc, pretty, includeBinaryData);
 
 `JsonSerialize` also supports `TextReader` and `TextWriter` to read/write direct from a file or `Stream`.
 
-## ObjectId
+### ObjectId
 
 `ObjectId` is a 12 bytes BSON type:
 
