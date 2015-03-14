@@ -1,21 +1,18 @@
-- Getting Started
-    - Install
-    - First example
-    - Works with files
-- Data Modeling
+- [Getting Started](Getting Started)
+- [Data Modeling](Data Modeling)
     - Data structure
     - BsonDocument
     - BsonMapper
     - AutoId
     - Collections
     - FileStorage
-- Index
+- [Index](Index)
     - How index works
     - Index options
-- Query
+- [Query](Query)
     - Query helper
     - Linq
-- Database
+- [Database](Database)
     - How LiteDB works
     - LiteDatabase (info/user versions/connectionstring)    
     - Transactions
@@ -23,5 +20,5 @@
     - journaling / recovery
     - Repository pattern
     - Limits
-- Shell
+- [Shell](Shell)
     - Command reference
