@@ -1,11 +1,11 @@
-LiteDB works store data as documents in collections. Documents in LiteDB are multiples key-value pairs. See below a JSON document example:
+LiteDB store data as documents, which are JSON-like field and value pairs. Documents are a schemaless data structure. Each document has your data and structure together.
 
 ```JS
 {
     _id: 1,
     name: { first: "John", last: "Doe" },
     age: 37,
-    salary: 3000.0,
+    salary: 3456.0,
     createdDate: { $date: "2014-10-30T00:00:00.00Z" },
     phones: ["8000-0000", "9000-0000"]
 }
@@ -18,12 +18,13 @@ LiteDB works store data as documents in collections. Documents in LiteDB are mul
 - `createDate` contains a `DateTime` value
 - `phones` contains an array of `String`
 
+LiteDB stores documents in collections. A collection is a group of related documents that have a set of shared common indexes. Collections are analogous to a table in relational databases.
 
 ### BSON
 
-LiteDB store documents in BSON data format (BSON are Binary JSON). BSON is data file format to store complex data in a fast and simple way. It's used to write data in binary format. BSON supports more data types than JSON.
+LiteDB store documents in BSON data format (BSON are Binary JSON). BSON is a binary representation of JSON with additional type information. In the documents, the value of a field can be any of the BSON data types, including other documents, arrays, and arrays of documents. BSON is a fast and simple way to serialize documents in binary format.
 
-LiteDB use a subset of [BSON data types](http://bsonspec.org/spec.html). See all supported LiteDB BSON data types and .NET equivalent.
+LiteDB use a subset only of [BSON data types](http://bsonspec.org/spec.html). See all supported LiteDB BSON data types and .NET equivalent.
 
 |BSON Type |.NET type                                                   |
 |----------|------------------------------------------------------------|
@@ -44,7 +45,7 @@ LiteDB use a subset of [BSON data types](http://bsonspec.org/spec.html). See all
 
 ### JSON Extended
 
-To serialize a document to JSON, LiteDB use a extended version of JSON to not loose any BSON data type that not exists in JSON. Extended data type is represent as an embedded document, using inital `$` key and value as string.
+To serialize a document to JSON, LiteDB use a extended version of JSON to not loose any BSON type information that not exists in JSON. Extended data type is represent as an embedded document, using inital `$` key and value as string.
 
 |BSON data type|JSON representation                                   |Description                        |
 |--------------|------------------------------------------------------|-----------------------------------|
@@ -91,4 +92,7 @@ var date = id.CreationTime;
 // ObjectId is represented in hex value
 Debug.Print(id);
 "507h096e210a18719ea877a2"
+
+// Create a instance based on hex representation
+var nid = new ObjectId("507h096e210a18719ea877a2");
 ```
