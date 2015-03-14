@@ -1,27 +1,27 @@
 ###### Table of Content
 
-- [Getting Started](Getting Started)
+- [Getting Started](Getting-Started)
 
 **Data Modeling**
-- [Data Structure](Data-Modeling/Data-Structure)
-- [BsonDocument](Data-Modeling/BsonDocument)
-- [Object Mapping](Data-Modeling/Object-Mapping)
-- [Collections](Data-Modeling/Collections)
-- [FileStorage](Data-Modeling/FileStorage)
-- [Repository Pattern](Data-Modeling/Repository-Pattern)
+- [Data Structure](Data-Structure)
+- [BsonDocument](BsonDocument)
+- [Object Mapping](Object-Mapping)
+- [Collections](Collections)
+- [FileStorage](FileStorage)
+- [Repository Pattern](Repository-Pattern)
 
 **Index**
-- [How Indexes Works](Indexes/How-Indexes-Works)
+- [How Indexes Works](Indexes)
     
 **Query**
-- [Query Documents](Query/Query-Documents)
-- [LINQ Expressions](Query/LINQ-Expressions)
+- [Query Documents](Query)
+- [LINQ Expressions](LINQ-Expressions)
 
 **Database**
-- [How LiteDB Works](Database/How-LiteDB-Works)
-- [Updating Database Version](Database/Updating-Database-Version)    
-- [Transactions / Concurrency](Database/Transactions-and-Concurrency)
-- [Journaling / Recovery](Database/Journaling-and-Recovery)
+- [How LiteDB Works](How-LiteDB-Works)
+- [Updating Database Version](Updating-Database-Version)    
+- [Transactions / Concurrency](Transactions-and-Concurrency)
+- [Journaling / Recovery](Journaling-and-Recovery)
 
 **Shell**
-- [Using Shell](Shell/Using-Shell)
+- [Using Shell](Shell)
