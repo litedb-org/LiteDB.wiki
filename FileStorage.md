@@ -65,7 +65,7 @@ file.SaveAs(@"C:\Temp\new-picture.jpg");
 // Or get binary data as Stream and copy to another Stream
 file.CopyTo(Response.OutputStream);
 
-// Find all files references in a "directory" - use `_id` index with `StartsWith` operator
+// Find all files references in a "directory"
 var files = db.FileStoage.Find("$/photos/2014/");
 ```
 
