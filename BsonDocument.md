@@ -20,19 +20,25 @@ About document field **keys**:
 
 About document field **values**:
 
-- Values can be any BSON value type: Null, Int32, Int64, Double, String, Embedded Document, Array, Binary, ObjectId, Guid, Boolean, DateTime, MinValue, MaxValue
+- Values can be any BSON value data type: Null, Int32, Int64, Double, String, Embedded Document, Array, Binary, ObjectId, Guid, Boolean, DateTime, MinValue, MaxValue
 - Values has no size limit, but whole document are limited in 1Mb after BSON serialization. This size includes all extra bytes that are used on BSON
 - When a field is indexed, the value must be less then 512 bytes after BSON serialize.
 - `_id` field cannot be: `Null`, `MinValue` or `MaxValue`
 - `_id` is unique indexed field, so value must be less then 512 bytes
 
+About .NET classes
 
-Abount .NET classes
-
-- `BsonValue` has implicit constructor to all supported .NET data types
-- `BsonDocument` class are used to hold only documents
-- `BsonArray` class are used to hold only arrays. Each array item can have a diferent BSON data type
-- `BsonValue` has `RawValue` property that returns internal .NET object instance.
+- `BsonValue` 
+    - This class hold any BSON data type, including null, array or document.
+    - Has implicit constructor to all supported .NET data types
+    - Value never changes
+    - `RawValue` property that returns internal .NET object instance
+- `BsonArray` 
+    - Supports `IEnumerable<BsonValue>`
+    - Each array item can have different BSON type objects
+- `BsonDocument`
+    - Missing fields always return `BsonValue.Null` value
+    - `Set` and `Get` methods can be used with dotted notation for access/create inner documents
 
 ```C#
 // Testing BSON value data type
