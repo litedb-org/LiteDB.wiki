@@ -4,16 +4,20 @@ Welcome to LiteDB documentation Wiki pages. Here you will find all information y
 
 Table of content:
 
+- Getting Started
+    - Install
+    - First example
+    - Works with files
 - Data Modeling
-    - Overview
-    - Bson/Json
+    - Data structure
     - BsonDocument
-    - Object Mapping
+    - BsonMapper
+    - AutoId
     - Collections
     - FileStorage
 - Index
     - How index works
-    - Creating indexes
+    - Index options
 - Query
     - Query helper
     - Linq
@@ -23,6 +27,7 @@ Table of content:
     - Transactions
     - Concurrency
     - journaling / recovery
+    - Repository pattern
     - Limits
 - Shell
     - Command reference
