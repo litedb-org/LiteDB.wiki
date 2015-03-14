@@ -1,3 +1,0 @@
-- shell in database class
-- command references
-- run shell in db.Shell("command")
