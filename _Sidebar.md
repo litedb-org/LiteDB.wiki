@@ -1,24 +1,28 @@
+###### Table of Content
+
 - [Getting Started](Getting Started)
-- [Data Modeling](Data Modeling)
-    - Data structure
-    - BsonDocument
-    - BsonMapper
-    - AutoId
-    - Collections
-    - FileStorage
-- [Index](Index)
-    - How index works
-    - Index options
+
+**Data Modeling**
+- [Data Structure](Data Structure)
+- [BsonDocument](BsonDocument)
+- [Object Mapping](Object Mapping)
+- [Collections](Collections)
+- [FileStorage](FileStorage)
+
+**Index**
+- [Using indexes](Using indexes)
+    
+**Query**
 - [Query](Query)
-    - Query helper
-    - Linq
-- [Database](Database)
-    - How LiteDB works
-    - LiteDatabase (info/user versions/connectionstring)    
-    - Transactions
-    - Concurrency
-    - journaling / recovery
-    - Repository pattern
-    - Limits
-- [Shell](Shell)
-    - Command reference
+- [Linq](Linq)
+
+**Database**
+- How LiteDB works
+- LiteDatabase (info/user versions/connectionstring)    
+- Transactions
+- Concurrency
+- journaling / recovery
+- Limits
+
+**Shell**
+- Command reference
