@@ -1,0 +1,5 @@
+- transaction
+- concurrency
+- file lock
+- thread safe
+- dispose

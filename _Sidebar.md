@@ -3,26 +3,25 @@
 - [Getting Started](Getting Started)
 
 **Data Modeling**
-- [Data Structure](Data Structure)
-- [BsonDocument](BsonDocument)
-- [Object Mapping](Object Mapping)
-- [Collections](Collections)
-- [FileStorage](FileStorage)
+- [Data Structure](Data Modeling - Data Structure)
+- [BsonDocument](Data Modeling - BsonDocument)
+- [Object Mapping](Data Modeling - Object Mapping)
+- [Collections](Data Modeling - Collections)
+- [FileStorage](Data Modeling - FileStorage)
+- [Repository Pattern](Data Modeling - Repository Pattern)
 
 **Index**
-- [Using indexes](Using indexes)
+- [How Indexes Works](Indexes - How Indexes Works)
     
 **Query**
-- [Query](Query)
-- [Linq](Linq)
+- [Query Documents](Query - Query Documents)
+- [LINQ Expressions](Query - LINQ Expressions)
 
 **Database**
-- How LiteDB works
-- LiteDatabase (info/user versions/connectionstring)    
-- Transactions
-- Concurrency
-- journaling / recovery
-- Limits
+- [How LiteDB Works](Database - How LiteDB Works)
+- [User Versions](Database - User Versions)    
+- [Transactions / Concurrency](Database - Transactions and Concurrency)
+- [Journaling / Recovery](Database - Journaling and Recovery)
 
 **Shell**
-- Command reference
+- [Using Shell](Shell - Using Shell)

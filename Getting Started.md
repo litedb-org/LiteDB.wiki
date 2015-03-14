@@ -1,8 +1,8 @@
-# Getting Started
+LiteDB is a simple, fast and ligthweight embedded .NET document database. LiteDB was inpired in MongoDB database and API is very similar to MongoDB C# official driver.
 
 ## How to install
 
-LiteDB is a serverless database, so there is no install. Just copy LiteDB.dll to your Bin folder and add as Reference. If you prefer, you can use NuGet package: Install-Package LiteDB. If you are running in a web environment, be sure that IIS user has write permission on data folder.
+LiteDB is a serverless database, so there is no install. Just copy [LiteDB.dll](https://github.com/mbdavid/LiteDB/releases) to your Bin folder and add as Reference. If you prefer, you can use NuGet package: `Install-Package LiteDB`. If you are running in a web environment, be sure that IIS user has write permission on data folder.
 
 ## First example
 
