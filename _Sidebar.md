@@ -19,7 +19,7 @@
 
 **Database**
 - [How LiteDB Works](Database - How LiteDB Works)
-- [User Versions](Database - User Versions)    
+- [Updating Database Version](Database - Updating Database Version)    
 - [Transactions / Concurrency](Database - Transactions and Concurrency)
 - [Journaling / Recovery](Database - Journaling and Recovery)
 
