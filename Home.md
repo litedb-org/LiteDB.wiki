@@ -1,6 +1,6 @@
 # LiteDB - A .NET NoSQL Document Store
 
-Welcome to LiteDB documentation Wiki pages. In this area you will find all you need to know better LiteDB works and how you works with LiteDB.
+Welcome to LiteDB documentation Wiki pages. Here you will find all information you need to know better LiteDB and how you can work.
 
 Table of content:
 
