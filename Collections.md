@@ -17,7 +17,7 @@ using(var db = new LiteDatabase("mydb.db"))
     // Get collection instance
     var col = db.GetCollection<Customer>("customer");
     
-    // Now, insert document to collection - if collection do not exits, create now
+    // Insert document to collection - if collection do not exits, create now
     col.Insert(new Customer { Id = 1, Name = "John Doe" });
     
     // Create, if not exists, new index on Name field
@@ -33,7 +33,7 @@ using(var db = new LiteDatabase("mydb.db"))
     // Get collection instance
     var col = db.GetCollection("customer");
     
-    // Now, insert document to collection - if collection do not exits, create now
+    // Insert document to collection - if collection do not exits, create now
     col.Insert(new BsonDocument().Add("_id", 1).Add("Name", "John Doe"));
     
     // Create, if not exists, new index on Name field
