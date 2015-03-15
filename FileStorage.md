@@ -42,12 +42,12 @@ Example: `$/photos/2014/picture-01.jpg`
 
 To access files, `FileStorage` collection contains simple methods like:
 
-- `Upload`: Send file or stream to database. Can be used with file or `Stream`. If file already exits, file content is override.
-- `Download`: Get your file from database and copy to `Stream` parameter
-- `Delete`: Delete a file reference and all data chunks
-- `Find`: Find one or many files in `_files` collection. Returns `LiteFileInfo` class, that can be download data after.
-- `SetMetadata`: Update a stored file metadata. This method doesn't change data bytes, affect only `_files.metadata`
-- `OpenRead`: Find file by `_id` and returns a `LiteFileStream` to read file content as stream
+- **`Upload`**: Send file or stream to database. Can be used with file or `Stream`. If file already exits, file content is override.
+- **`Download`**: Get your file from database and copy to `Stream` parameter
+- **`Delete`**: Delete a file reference and all data chunks
+- **`Find`**: Find one or many files in `_files` collection. Returns `LiteFileInfo` class, that can be download data after.
+- **`SetMetadata`**: Update a stored file metadata. This method doesn't change data bytes, affect only `_files.metadata`
+- **`OpenRead`**: Find file by `_id` and returns a `LiteFileStream` to read file content as stream
 
 ```C#
 // Upload a file from file system
