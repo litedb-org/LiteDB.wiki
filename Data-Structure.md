@@ -49,8 +49,17 @@ In this way you create a reference in your document do another document. This so
 
 To implement normalized data model, you can use two techniques:
 
-- Manual reference: Is when you just add a new field in your document that refer to another document id. Example: In `order` document, adds a `customerId` field.
-- `DbRef<T>` reference: This class produce a reference to another document and can be used in `Include` operation. See [Collections](Collections).
+- **Manual reference**: Is when you just add a new field in your document that refer to another document id.
+- **`DbRef<T>` reference**: This class produce a reference to another document and can be used in `Include` operation. See [Collections](Collections).
+
+```JS
+{
+    _id: 1,
+    orderDate: { $date: "2015-01-01" },
+    customerId: 123,
+}
+```
+- `customerId` is a manual reference to customer document
 
 ### BSON
 
