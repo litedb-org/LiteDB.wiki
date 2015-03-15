@@ -8,7 +8,6 @@
 - [Object Mapping](Object-Mapping)
 - [Collections](Collections)
 - [FileStorage](FileStorage)
-- [Repository Pattern](Repository-Pattern)
 
 **Index**
 - [How Indexes Works](Indexes)
