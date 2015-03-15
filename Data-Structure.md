@@ -20,47 +20,6 @@ LiteDB store data as documents, which are JSON-like field and value pairs. Docum
 
 LiteDB stores documents in collections. A collection is a group of related documents that have a set of shared common indexes. Collections are analogous to a table in relational databases.
 
-### Data Model
-
-LiteDB, as a document database, has no JOIN operation between collections. In a document database you have 2 ways to reference your data structures.
-
-#### Denormalized Data Model
-
-In this option you will embedded child document in parent document. This will produce a single document with hole information. It's great to read performance and require a single query to return all information you need.
-
-For write operations, this solution is not too good. You always need write all document information (with all embedded documents) and this big document can fragment data pages. Too big document are slow and consume too many memory.
-
-```JS
-{
-    _id: 1,
-    name: "John Doe",
-    address: {
-        street: "Av. Protasio Alves, 1331",
-        city: "Porto Alegre",
-        contry: "Brazil"
-    }
-}
-```
-- `Address` is an embedded document in `Customer` document.
-
-#### Normalized Data Model
-
-In this way you create a reference in your document do another document. This solution produce less duplicate data, but also more queries to run to get all data information. This is better solution when you need update child document.
-
-To implement normalized data model, you can use two techniques:
-
-- **Manual reference**: Is when you just add a new field in your document that refer to another document id.
-- **`DbRef<T>` reference**: This class produce a reference to another document and can be used in `Include` operation. See [Collections](Collections).
-
-```JS
-{
-    _id: 1,
-    orderDate: { $date: "2015-01-01" },
-    customerId: 123,
-}
-```
-- `customerId` is a manual reference to customer document
-
 ### BSON
 
 LiteDB store documents in BSON data format (BSON are Binary JSON). BSON is a binary representation of JSON with additional type information. In the documents, the value of a field can be any of the BSON data types, including other documents, arrays, and arrays of documents. BSON is a fast and simple way to serialize documents in binary format.
