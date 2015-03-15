@@ -93,7 +93,7 @@ To serialize a document to JSON, LiteDB use a extended version of JSON to not lo
 |ObjectId      |`{ $oid: "507f1f55bcf96cd799438110" }`              |12 bytes in hex format             |
 |Date          |`{ $date: "2015-01-01T00:00:00Z" }`                 |UTC and ISO-8601 format            |
 |Guid          |`{ $guid: "ebe8f677-9f27-4303-8699-5081651beb11" }` |                                   |
-|Binary        |`{ $binary: "VHlwZSgcGFzdGUpcmUuLi4=" }`            |Byte array in base64 string format |
+|Binary        |`{ $binary: "VHlwZSgcGFzUpcmUuLi4=" }`              |Byte array in base64 string format |
 |Int64         |`{ $numberLong: "12200000" }`                       |                                   |
 |MinValue      |`{ $minValue: "1" }`                                |                                   |
 |MaxValue      |`{ $maxValue: "1" }`                                |                                   |
