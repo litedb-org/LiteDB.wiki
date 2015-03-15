@@ -13,7 +13,7 @@
 - [How Indexes Works](Indexes)
     
 **Query**
-- [Query Documents](Query)
+- [Query Documents](Queries)
 - [LINQ Expressions](LINQ-Expressions)
 
 **Database**
