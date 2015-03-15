@@ -2,7 +2,7 @@ LiteDB use index on document fields to do fast searches. Index stores the value 
 
 LiteDB use the a simple index solution: **Skip Lists**. Skip list are a double linked sorted list with up to 32 levels. Skip list are super easy to implement (only 15 lines of code) and statistic balanced. The results are great: insert and find results has average of O(ln n) = 1 milion of documents = 13 steps. If you want to know more about skip list, see [this great video](https://www.youtube.com/watch?v=kBwUoWpeH_Q). 
 
-At this point, all queries must have an index to be executed by LiteDB engine. But `Find` methods always returns an `IEnumberable`, so you can use LINQ to Objects to do more complex queries (using full scan on returned results). See [Queries](Queries)
+At this point, all queries must have an index to be executed by LiteDB engine. But `Find` methods always returns an `IEnumberable`, so you can use LINQ to Objects to do more complex queries (using full scan on returned results). See [Queries](Queries).
 
 Documents are schemeless, even if they are in a same collection. So, you can create an index on a field that can has diferent types on diferent documents. When you have fields with diferent types, LiteDB compares type only. Each type has an order:
 
@@ -21,8 +21,8 @@ Documents are schemeless, even if they are in a same collection. So, you can cre
 |DateTime             |11   |
 |MaxValue             |12   |
 
-- Note that numbers (Int32, Int64 or Double) has the same order. If you mix this numbers types in a document field, LiteDB will convert both to Double when comparing (not on document).
-- Every index starts with 2 elements: one with MinValue (head) and one with MaxValue (tail). All others items are sorted in the middle of this two.
+- Note that numbers (Int32, Int64 or Double) has the same order. If you mix this numbers types in a document field, LiteDB will convert both to Double when comparing (not on document)
+- Every index starts with 2 elements: one with MinValue (head) and one with MaxValue (tail). All others items are sorted in the middle of this two
 
 ### Index Options
 
@@ -34,7 +34,7 @@ LiteDB has some options that you can use when are creating a new index. This opt
 - **`TrimWhitespace`** - Apply String.Trim() on field value. (String only)
 - **`EmptyStringToNull`** - If field value are empty convert to `BsonValue.Null`. (String only)
 
-Note: all changes in index value **doesn't** affect document field value. This rules are applied only in value on index and on value that will be used latter on compare.
+Note: all changes in index value **doesn't** affect document field value. This rules are applied only in value on index and on value that will be used later on compare.
 
 ### EnsureIndex
 
