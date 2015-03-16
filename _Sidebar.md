@@ -10,7 +10,7 @@
 - [FileStorage](FileStorage)
 
 **Index**
-- [How Indexes Works](Indexes)
+- [Using Indexes](Indexes)
     
 **Query**
 - [Query Documents](Queries)
