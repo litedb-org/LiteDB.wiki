@@ -1,8 +1,8 @@
-LiteDB use index on document fields to do fast searches. Index stores the value of a specific field ordered by the value (and type) of the field.
+LiteDB use index on document fields to do fast searches. Index stores the value of a specific field ordered by the value (and type) of the field. Without an index, LiteDB must execute a query using full document scan. This collection scans are inefficient because LiteDB must deserialize all documentto test one by one.
+
+### Index Implementation
 
 LiteDB use the a simple index solution: **Skip Lists**. Skip list are a double linked sorted list with up to 32 levels. Skip list are super easy to implement (only 15 lines of code) and statistic balanced. The results are great: insert and find results has average of O(ln n) = 1 milion of documents = 13 steps. If you want to know more about skip list, see [this great video](https://www.youtube.com/watch?v=kBwUoWpeH_Q). 
-
-At this point, all queries must have an index to be executed by LiteDB engine. But `Find` methods always returns an `IEnumberable`, so you can use LINQ to Objects to do more complex queries (using full scan on returned results). See [Queries](Queries).
 
 Documents are schemeless, even if they are in a same collection. So, you can create an index on a field that can has diferent types on diferent documents. When you have fields with diferent types, LiteDB compares type only. Each type has an order:
 
