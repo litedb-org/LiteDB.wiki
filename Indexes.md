@@ -23,7 +23,7 @@ Documents are schema-less, even if they are in a same collection. So, you can cr
 
 - Numbers (Int32, Int64 or Double) has same order. If you mix this numbers types in a same document field, LiteDB will convert them to Double when comparing
 
-### Index Options
+### IndexOptions
 
 LiteDB has some options that you can use when you are creating a new index. This options can't be modified after index created. If you chanced, LiteDB drop current index and create a new one.
 
@@ -35,7 +35,7 @@ LiteDB has some options that you can use when you are creating a new index. This
 
 Note: all changes in index value **doesn't** affect document field value. This rules are applied only in value on index and on value that will be used later on compare.
 
-### EnsureIndex
+### EnsureIndex()
 
 Indexes are created using `EnsureIndex` method in `LiteCollection`. This method ensure an index: create if not exists, re-create if index options are different from existing or do nothing if index already exits with same options.
 
@@ -57,6 +57,8 @@ Indexes are identified by document field name. LiteDB supports only 1 field per 
 
 - You can use `EnsureIndex("Address")` to create an index to all `Address` embedded document
 - Or `EnsureIndex("Address.Street")` to `Street` only field using dotted notation
+- Indexes are executed in `BsonDocument` fields. If you are using a custom `ResolvePropertyName` or `[BsonField]` attribute, you must use your document field name and not property name. See (Object Mapping)[Object-Mapping].
+- You can use LINQ expression to define index field in strong typed collection: `EnsureIndex(x => x.Name)`
 
 ### Limitations
 
