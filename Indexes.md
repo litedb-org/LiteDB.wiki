@@ -57,7 +57,7 @@ Indexes are identified by document field name. LiteDB supports only 1 field per 
 
 - You can use `EnsureIndex("Address")` to create an index to all `Address` embedded document
 - Or `EnsureIndex("Address.Street")` to `Street` only field using dotted notation
-- Indexes are executed in `BsonDocument` fields. If you are using a custom `ResolvePropertyName` or `[BsonField]` attribute, you must use your document field name and not property name. See (Object Mapping)[Object-Mapping].
+- Indexes are executed in `BsonDocument` fields. If you are using a custom `ResolvePropertyName` or `[BsonField]` attribute, you must use your document field name and not property name. See [Object Mapping](Object-Mapping).
 - You can use LINQ expression to define index field in strong typed collection: `EnsureIndex(x => x.Name)`
 
 ### Limitations
