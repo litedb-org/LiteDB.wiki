@@ -14,7 +14,6 @@
     
 **Query**
 - [Query Documents](Queries)
-- [LINQ Expressions](LINQ-Expressions)
 
 **Database**
 - [How LiteDB Works](How-LiteDB-Works)
