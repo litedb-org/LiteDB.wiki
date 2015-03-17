@@ -24,7 +24,9 @@ var results = collection.Find(Query.EQ("Name", "John Doe"));
 
 var results = collection.Find(Query.GTE("Age", 25));
 
-var results = collection.Find(Query.And(Query.EQ("FirstName", "John"), Query.EQ("LastName", "Doe")));
+var results = collection.Find(Query.And(
+    Query.EQ("FirstName", "John"), Query.EQ("LastName", "Doe")
+));
 
 var results = collection.Find(Query.StartsWith("Name", "Jo"));
 ```
@@ -55,7 +57,11 @@ var result = collection
     .Find(Query.EQ("Name", "John Doe")) // This filter is executed in LiteDB using index
     .Where(x => x.CreationDate >= x.DueDate.AddDays(-5)) // This filter is executed by LINQ to Object
     .OrderBy(x => x.Age)
-    .Select(x => new { FullName = x.FirstName + " " + x.LastName, Due = x.DueDate - x.CreationDate }); // Transform
+    .Select(x => new 
+    { 
+        FullName = x.FirstName + " " + x.LastName, 
+        DueDays = x.DueDate - x.CreationDate 
+    }); // Transform
 ```
 
 ### Count() and Exits()
