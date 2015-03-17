@@ -34,7 +34,7 @@ var results = collection.Find(Query.StartsWith("Name", "Jo"));
 All queries must be:
 
 - **Field** name on left side, **Value** (or values) on right side
-- Queries are executed in `BsonDocument` class before map to your object. You need use `BsonDocument` field name and BSON types values. If you are using a custom `ResolvePropertyName` or `[BsonField]` attribute, you must use your document field name and not property name. See (Object Mapping)[Object-Mapping].
+- Queries are executed in `BsonDocument` class before map to your object. You need use `BsonDocument` field name and BSON types values. If you are using a custom `ResolvePropertyName` or `[BsonField]` attribute, you must use your document field name and not property name. See [Object Mapping](Object-Mapping).
 - LiteDB does not support values as expressions, like `CreationDate == DueDate`.
 
 ### Find(), FindById(), FindOne() and FindAll()
