@@ -61,5 +61,5 @@ Indexes are identified by document field name. LiteDB supports only 1 field per 
 ### Limitations
 
 - Index value must have less than 512 bytes (after BSON serialization)
-- Up to 16 indexes per collections - including `_id` primary key
+- Max of 16 indexes per collections - including `_id` primary key
 - `[BsonIndex]` is not supported in embedded documents
