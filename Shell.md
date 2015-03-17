@@ -44,15 +44,17 @@ Syntax: `db.<collection>.<command>`
 - **`update <jsonDoc>`** - Update a existig document using _id
     - `db.customer.update { _id:1, Name: "Joana Doe", Age: 29 }`
 
-- **`delete`** -
+- **`delete <filter>`** - Delete documents using filter syntax
+    - `db.customer.delete _id = 1`
+    - `db.customer.delete Name like "Jo"`
 
-- **`exec`** -
+- **`exec <filter> { <code> }`** -
 
-- **`ensureIndex`** -
+- **`ensureIndex <field>`** -
 
 - **`indexes`** -
 
-- **`dropIndex`** -
+- **`dropIndex <field>`** -
 
 - **`drop`** - Drop a collection and all documents inside. Return false in not exists
     - `db.customer.drop`
