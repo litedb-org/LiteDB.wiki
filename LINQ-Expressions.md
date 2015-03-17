@@ -1,2 +1,0 @@
-- linq implementation
-- how write simple linq
