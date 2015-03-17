@@ -78,20 +78,20 @@ var count = collection.Find(Query.EQ("Name", "John Doe")).Count();
 
 - In the first count, LiteDB uses index to search and count indexes occurences of "Name = John" without deserialize + mapper document.
 - If `Name` field does not have an index, LiteDB will deserialize document but will not run mapper to object. Still fast then `Find().Count()`
-- The same concepts if with `Exists`, witch are better than use `Count() > 1`. Count need visit all matched indexes/documents occurrences and `Exists` stops on first match.
+- Same idea if you use `Exists()`, witch are better than use `Count() >= 1`. Count need visit all matched results and `Exists()` stops on first match.
 
 ### Min() and Max()
 
 LiteDB use skip list implementation on indexes (See [Indexes](Indexes)). Collections offers `Min` and `Max` index values. The implementation is:
 
-- **`Min`** - Read head index node (MinValue BSON data type) and move to next node. This node is the lowest value in index. If index are empty, returns MinValue.
-- **`Max`** - Read tail index node (MaxValue BSON data type) and move to previous node. This node is the highest value on index. If index are empty, returns MaxValue.
+- **`Min`** - Read head index node (MinValue BSON data type) and move to next node. This node is the lowest value in index. If index are empty, returns MinValue. Lowest value is not the first value!
+- **`Max`** - Read tail index node (MaxValue BSON data type) and move to previous node. This node is the highest value on index. If index are empty, returns MaxValue. Highest value is not the last value!
 
 This `Max` operation are used on `AutoId` for `Int32` types. It's fast to get this value because need read only 2 index nodes (tail + previous).
 
 ### LINQ expressions
 
-LiteDB supports simple LINQ expression to be easy to write your queries. This LINQ works only with strong typed documents. If you are working with `BsonDocument`, you need use classic `Query` class methods. 
+LiteDB supports simple LINQ expression to be easy to write your queries. This LINQ works only with strong typed documents. But if you are working with `BsonDocument`, you need use classic `Query` class methods. 
 
 ```C#
 var collection = db.GetCollection<Customer>("customer");
