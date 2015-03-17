@@ -2,8 +2,30 @@
 
 Welcome to LiteDB documentation Wiki pages. Here you will find all information you need to know better LiteDB and how you can work.
 
-> **Documentation for v.10**
+> Documentation for **LiteDB v.1.x**
 
-Table of content:
+#### Table of Content
 
-# under construction
+- [Getting Started](Getting-Started)
+
+**Data Modeling**
+- [Data Structure](Data-Structure)
+- [BsonDocument](BsonDocument)
+- [Object Mapping](Object-Mapping)
+- [Collections](Collections)
+- [FileStorage](FileStorage)
+
+**Index**
+- [Using Indexes](Indexes)
+    
+**Query**
+- [Query Documents](Queries)
+
+**Database**
+- [How LiteDB Works](How-LiteDB-Works)
+- [Updating Database Version](Updating-Database-Version)    
+- [Transactions / Concurrency](Transactions-and-Concurrency)
+- [Journaling / Recovery](Journaling-and-Recovery)
+
+**Shell**
+- [Using Shell](Shell)
