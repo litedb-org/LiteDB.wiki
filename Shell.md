@@ -19,37 +19,95 @@ using(var db = new LiteDatabase("MyDatabase.db"))
 The commands here works only in console application `LiteDB.Shell.exe`:
 
 - **`help [full]`** - Display basic or full commands help
-- **`open [filename]`** - Open new database. If not exists, create a new one
+- **`open <filename>`** - Open new database. If not exists, create a new one
 - **`close`** - Close current database
 - **`pretty`** - Show JSON in pretty format
 - **`ed`** - Open notepad.exe with last command to edit
-- **`run [filename]`** - Read filename as interpret each line as a new command
+- **`run <filename>`** - Read filename as interpret each line as a new command
 - **`spool [on|off]`** - Turn on/off spool of all commands
 - **`timer`** - Show a timer on command prompt
-- **`--`** - Comment line - ignored line
-- **`/[command]/`** - Supports multiline command
+- **`--`** - Comments only
+- **`/<command>/`** - Supports multiline command
 - **`quit`** - Exit shell application
 
 #### Collections commands
 
 Syntax: `db.<collection>.<command>`
 
-- **`insert [JsonDoc]`** - Find a document using query filter syntax
+- **`insert <jsonDoc>`** - Find a document using query filter syntax
     - `db.customer.insert { _id:1, Name: "John Doe", Age: 38 }`
     - `db.customer.insert { Name: "John Doe" }` - Auto create Id as `ObjectId`
 
-- **`find`** - Find a document using query filter syntax
+- **`bulk <filename.json>`** - Insert all documents inside a JSON file
+    - `db.customer.bulk my-documents.json`
+
+- **`update <jsonDoc>`** - Update a existig document using _id
+    - `db.customer.update { _id:1, Name: "Joana Doe", Age: 29 }`
+
+- **`delete`** -
+
+- **`exec`** -
+
+- **`ensureIndex`** -
+
+- **`indexes`** -
+
+- **`dropIndex`** -
+
+- **`drop`** - Drop a collection and all documents inside. Return false in not exists
+    - `db.customer.drop`
+
+- **`rename`** - Rename a collection. Return true if success or false in an error occurs
+    - `db.customer.rename my_customers`
+
+- **`count <filter>`** - Count documents with defined filter. See `<filter>` syntax below
+    - `db.customer.count Name = "John Doe"`
+    - `db.customer.count Age between [20, 40]
+
+- **`min <field>`** - Get lowest value in field index
+    - `db.customer.min _id`
+    - `db.customer.min Age`
+
+- **`max <field>`** -
+    - `db.customer.max _id`
+    - `db.customer.max Age`
+
+- **`find [filter][skip N][limit M]`** - Find documents using query filter syntax.  See `<filter>` syntax below
+    - `db.customer.find`
+    - `db.customer.find limit 10`
     - `db.customer.find Name = "John Doe"`
+    - `db.customer.find Age between [20, 40]
     - `db.customer.find Name LIKE "John" and Age > 30`
 
+- `<filter>` = `<field> [=|>|>=|<|<=|!=|like|contains|in|between] <jsonValue>`
+- `<filter>` = `<filter> [and|or] <filter>`
+- `<jsonDoc>` and `<jsonValue>` are JSON extended format. See [Data Structure](Data-Structure).
+
 #### FileStorage
+
+Syntax: `fs.<command>`
+
+- **`upload <fileId> <filename>`** - Upload a new local file to database. If fileId exists, override data content
+    - `fs.upload my-file picture.jpg`
+    - `fs.upload $/photos/pic-001 C:\Temp\mypictures\picture-1.jpg`
+
+- **`download <fileId> <filename>`** - Download existing database file to a local file.
+    - `fs.download my-file copy-picture.jpg`
+    - `fs.download $/photos/pic-001 C:\Temp\mypictures\copy-picture-1.jpg`
+
+- **`update <fileId> <jsonDoc>`** - Update file metadata
+    - `fs.update my-file { user: "John", machine: "srv001" }`
+
+- **`delete <fileId>`** - Delete a file
+    - `fs.delete my-file`
+
+- **`find [fileId]`** - List all files inside database or starting with fileId parameter
+    - `fs.find`
+    - `fs.find $/photos/`
 
 #### Database commands
 
 - **`begin`** - Begin a new transaction
 - **`commit`** - Commit current transaction
 - **`rollback`** - Rollback current transaction
-
-- shell in database class
-- command references
-- run shell in db.Shell("command")
+- **`db.info`** - Show information about database file
