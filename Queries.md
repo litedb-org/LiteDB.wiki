@@ -7,7 +7,7 @@ In LiteDB, collections can query document using index and full search. To make q
 
 `Query` is an abstract class that has many implementations in LiteDB. Each implementation gives a different criteria operation that can be used to query documents. Queries works for indexes seek and full document scan (when there is no index).
 
-- **`Query.All`** - Returns all documents. Can be specified index field to read in ascending or descending index order.
+- **`Query.All`** - Returns all documents. Can be specified an index field to read in ascending or descending index order.
 - **`Query.EQ`** - Find document are equals (==) to value.
 - **`Query.LT/LTE`** - Find documents less then (<) or less then equals (<=) to value.
 - **`Query.GT/GTE`** - Find documents greater then (>) or greater then equals (>=) to value.
@@ -35,14 +35,14 @@ All queries must be:
 - Queries are executed in `BsonDocument` class before map to your object. You need use `BsonDocument` field name and BSON types values. If you are using a custom `ResolvePropertyName` or `[BsonField]` attribute, you must use your document field name and not property name. See (Object Mapping)[Object-Mapping].
 - LiteDB does not support values as expressions, like `CreationDate == DueDate`.
 
-### Find, FindById, FindOne, FindAll
+### Find(), FindById(), FindOne() and FindAll()
 
 Collections are 4 ways to return documents:
 
-- **`FindAll`**: Returns all documents. Can be used a index field to get sorted results.
+- **`FindAll`**: Returns all documents on collection
 - **`FindOne`**: Returns `FirstOrDefault` result of `Find()`
 - **`FindById`**: Returns `SingleOrDefault` result of `Find()` by using primary key `_id` index.
-- **`Find`**: Returns document using `Query` builder or LINQ expression.
+- **`Find`**: Return documents using `Query` builder or LINQ expression on collection.
 
 `Find()` support `Skip` and `Limit` parameters. This operation are used in index level, so it's more efficient than in LINQ to object.
 
@@ -58,7 +58,7 @@ var result = collection
     .Select(x => new { FullName = x.FirstName + " " + x.LastName, Due = x.DueDate - x.CreationDate }); // Transform
 ```
 
-### Count(), Exits()
+### Count() and Exits()
 
 This two methos are useful because you can count document (ou check if exits) without deserialize document. This methods use In
 
@@ -85,7 +85,7 @@ This `Max` operation are used on `AutoId` for `Int32` types. It's fast to get th
 
 ### LINQ expressions
 
-LiteDB supports simple LINQ expression to be easy to write your queries. This LINQ supports works only with strong typed documents. If you are working with `BsonDocument`, you need use `Query` class method.
+LiteDB supports simple LINQ expression to be easy to write your queries. This LINQ works only with strong typed documents. If you are working with `BsonDocument`, you need use classic `Query` class methods. 
 
 ```C#
 var collection = db.GetCollection<Customer>("customer");
@@ -99,3 +99,4 @@ var results = collection.Find(x => x.Name.StartsWith("John") && x.Age > 30);
 
 - LINQ implementations are: `==, !=, >, >=, <, <=, StartsWith, Contains, Equals, &&, ||`
 - Property name support inner document field: `x => x.Name.Last == "Doe"`
+- Behind the scene, LINQ expressions are converted to `Query` implementations using `QueryVisitor` class.
