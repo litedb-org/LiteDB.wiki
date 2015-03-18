@@ -1,6 +1,6 @@
 LiteDB project has a simple console application that can be used to work with your databases with an application. It's very useful to see, update and test your data. Shell application support all database commands in a similar MongoDB shell syntax.
 
-Shell commands are available in `LiteDatabase` too. You can execute any command:
+Shell commands are available in a console application and `LiteDatabase`:
 
 ```C#
 using(var db = new LiteDatabase("MyDatabase.db"))
@@ -23,10 +23,10 @@ The commands here works only in console application `LiteDB.Shell.exe`:
 - **`close`** - Close current database
 - **`pretty`** - Show JSON in pretty format
 - **`ed`** - Open notepad.exe with last command to edit
-- **`run <filename>`** - Read filename as interpret each line as a new command
+- **`run <filename>`** - Read filename and add each line as a new command
 - **`spool [on|off]`** - Turn on/off spool of all commands
 - **`timer`** - Show a timer on command prompt
-- **`--`** - Comments only
+- **`--`** - Comments (ignore rest of line)
 - **`/<command>/`** - Supports multiline command
 - **`quit`** - Exit shell application
 
@@ -38,23 +38,25 @@ Syntax: `db.<collection>.<command>`
     - `db.customer.insert { _id:1, Name: "John Doe", Age: 38 }`
     - `db.customer.insert { Name: "John Doe" }` - Auto create Id as `ObjectId`
 
-- **`bulk <filename.json>`** - Insert all documents inside a JSON file
+- **`bulk <filename.json>`** - Insert all documents inside a JSON file. JSON file must be an JSON array of documents
     - `db.customer.bulk my-documents.json`
 
-- **`update <jsonDoc>`** - Update a existig document using _id
+- **`update <jsonDoc>`** - Update a existing document using `_id`
     - `db.customer.update { _id:1, Name: "Joana Doe", Age: 29 }`
 
 - **`delete <filter>`** - Delete documents using filter syntax
     - `db.customer.delete _id = 1`
     - `db.customer.delete Name like "Jo"`
 
-- **`exec <filter> { <code> }`** -
+- **`ensureIndex <field> [true|<jsonOptions>]`** - Create a new index on collection in field. Support json options [See Indexes](Indexes)
+    - `db.customers.ensureIndex Name true` - Create a unique index
+    - `db.customers.ensureIndex Name { unique: true, removeAccents: false }`
 
-- **`ensureIndex <field>`** -
+- **`indexes`** - List all indexes on collections
+    - `db.customers.indexes`
 
-- **`indexes`** -
-
-- **`dropIndex <field>`** -
+- **`dropIndex <field>`** - Drop an index
+    - `db.customers.dropIndex Name`
 
 - **`drop`** - Drop a collection and all documents inside. Return false in not exists
     - `db.customer.drop`
@@ -78,10 +80,10 @@ Syntax: `db.<collection>.<command>`
     - `db.customer.find`
     - `db.customer.find limit 10`
     - `db.customer.find Name = "John Doe"`
-    - `db.customer.find Age between [20, 40]
+    - `db.customer.find Age between [20, 40]`
     - `db.customer.find Name LIKE "John" and Age > 30`
 
-- `<filter>` = `<field> [=|>|>=|<|<=|!=|like|contains|in|between] <jsonValue>`
+- `<filter>` = `<field> [=|>|>=|<|<=|!=|like|contains|in|between] <jsonValue>` 
 - `<filter>` = `<filter> [and|or] <filter>`
 - `<jsonDoc>` and `<jsonValue>` are JSON extended format. See [Data Structure](Data-Structure).
 
