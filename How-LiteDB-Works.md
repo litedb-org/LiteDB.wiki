@@ -15,8 +15,24 @@ To manager available page space, LiteDB use free list pages. This free list cont
 
 #### Services
 
+### Limits
 
+- Collection Name
+- Documents per collections
+- Max Collections per Database
+- FileStorage Id
+- FileStorage Max File Length
 
+- Index Name
+- Index value size
+
+- BSON document size
+- Nested Depth for BSON Documents
+
+- Page Size
+- DataPage Reserved Bytes
+- IndexPage Reserved Bytes
+- Database Max Size
 
 ====
 
