@@ -11,28 +11,35 @@ using(var db = new LiteDatabase("mydata.db"))
     col.Insert(new Customer { Name = "Joanna Doe" });
     col.Insert(new Customer { Name = "Foo Bar" });
 
-    db.Commit();
+    db.Commit(); // all or none!
 }
 ```
 
 ### How transactions works
 
-- LiteDB use `CacheService` to read and track all used pages. When a page change, LiteDB keeps in memory this changes until an `Commit()` is called. 
-- If a `Rollback()` are called, `CacheService` clear all dirty pages and disk has no changes
-- LiteDB is not a **Thread Safe**. To do concurrency, you must open many instances of `LiteDatabase`
-- Transaction are allowed only one process at time. If one process call `BeginTrans()` no other process can begin another transaction. If other processes call `BeginTrans()` they must wait until first process finish transaction (with `Commit()` or `Rollback()`). This waiting has an 1 minute timeout (can be changed in connection string)
-- During a transaction all others process can read data from disk. But, when first process start writing in disk  - on `Commit()` - all other process can't read new data on disk. Data disk, in this moment, can be inconsistent. Processes must be wait.
-- Transaction are required to LiteDB works. If omitted, write operations (`Insert()`, `Update()`, `Delete()`, ...)  will be create an auto transaction for each operation. This is very slow if you compare to use `BeginTrans()` at start and `Commit()` on end.
+LiteDB use `CacheService` to track pages that are read from disk. When a page change, cache keeps in memory this changes until an `Commit()` is called. Until commit, no change occurs on data file, just on memory. If a `Rollback()` are called, cache service discard all changed pages.
 
-### Thead Safe
+Transaction are required to LiteDB works. If omitted in write operations, like `Insert()`, `Update()` and `Delete()`, LiteDB will create an auto transaction for each operation. This is a slow solution if you compare to use `BeginTrans()` at start and `Commit()` on end, because auto transaction writes on disk after each document change.
+
+### Concurrency
+
+LiteDB supports multiple connections on same data file. To use this, you must use multiple instances of `LiteDatabase`. **Do not reuse same instance across mulitple threads/processes**. `LiteDatabase` implements `IDisposable`, so you always need use and `using` statement or call `Dispose` method to guarantee that data file will be closed.
+
+Concurrency is guaranteed by locking your data file using `FileStream.Lock()` method. LiteDB implement 3 modes of locking:
+
+- `UNLOCKED` - No locks on data file - any client can read or write data.
+- `SHARED` - When the first client calls `BeginTrans()` data file locks to shared mode. In shared mode, any other can read but can't open new transactions. `BeginTrans()` for others will be hold until first transaction finish. 
+- `EXCLUSIVE` - When `Commit()` all called, LiteDB start writing pages on disk. While this writing operation, data file are in exclusive lock. In exclusive lock, no others can even read data from disk. When finish write on disk, data file backs to unlocked state.
+
+In `StringConnection` you can define timeout for this hold locking. Default is 1 minute.
 
 ### Nested transactions
 
-LiteDB supports nested transactions. You can have many `BeginTrans()` and `Commit()` inside a transaction. All nested transaction just are treated like a simple stack. Only main `Commit()` will write all data in disk.
+LiteDB supports nested transactions. You can have nested `BeginTrans()` and `Commit()` inside a main transaction. All nested transaction just are treated like a simple stack counter. Only main transaction `Commit()` will write all changes in disk.
 
-But, if a `Rollback()` occurs during any transaction (main or nested) rollback command wil be executed and transaction stack are cleared.
+But, if a `Rollback()` occurs during any transaction (main or nested) rollback command will be executed and transaction stack are cleared.
 
-Exception inside write operation causes rollback.
+LiteDB throws exceptions and rollback transaction when has any error occurs during an write operation, like insert duplicate key.
 
 ```C#
 using(var db = new LiteDatabase("mydata.db"))
@@ -42,9 +49,9 @@ using(var db = new LiteDatabase("mydata.db"))
     db.BeginTrans();
     col.Insert(new Customer { Id = 1, Name = "John" });
 
-    db.BeginTrans();
+    db.BeginTrans(); // Stack +1 
     col.Insert(new Customer { Id = 2, Name = "Joana" });
-    db.Commit(); // Only remove last transaction of the stack 
+    db.Commit();     // Stack -1 
 
     col.Insert(new Customer { Id = 1, Name = "Foo Bar" }); // Causes index duplicate key
 
@@ -54,20 +61,3 @@ using(var db = new LiteDatabase("mydata.db"))
     db.Commit();
 }
 ```
-
-- If a rollback are called during an inner transaction, outer transaction are rollback.
-- Any internal write operation error call `Rollback()`
-
-- LiteDB uses .NET `FileStream.Lock()` to manage data between processes.
-
-```C#
-
-```
-
-
-
-- transaction
-- concurrency
-- file lock
-- thread safe
-- dispose
