@@ -1,19 +1,25 @@
 ### File Format
 
-LiteDB is a single file database. To manage different information, LiteDB use database pages concepts. Each page has 4096 bytes. This is the minimum information read/write on file. LiteDB has 6 page types:
+LiteDB is a single file database. But databases has many different types of information, like indexes, collections, documents. To manage this, LiteDB implements database pages concepts. Page is a block of same information type and has 4096 bytes. Page is the minimum read/write operation on disk file. There are 6 page types:
 
-- **Header Page**: Contains database information, like file version, database version, pointer to free list pages.
-- **Collection Page**
-- **Index Page**
-- **Data Page**
-- **Extended Page**: 
-- **Empty Page**: This page exists and are empty (deleted page). Will be used next when 
+- **Header Page**: Contains database information, like file version, data file size and pointer to free list pages. Is the first page on database (`PageID` = 0).
+- **Collection Page**: Each collection use one page and hold all collection information, like name, indexes, pointers and options. All collections are connected each others by a double linked list.
+- **Index Page**: Used to hold index nodes. LiteDB implement skip list indexes, so each node has one key and levels link pointers to others index nodes.
+- **Data Page**: Data page contains data blocks. Each data block represent an document serialized in BSON format. If a document is bigger than one page, data block use a link pointer to an extended page.
+- **Extend Page**: Big documents that need more than one page, are serialized in multiples extended pages. Extended pages are double linked to create a single data segment that to store documents. Each extend page contains only one document or a chunk of a document.
+- **Empty Page**: When a page is excluded becomes a empty page. Empty pages will be use on next page request (for any king of page).
 
-Each page has a own header and content. Header is used to manager page and contains common structure like PageID, PageType, Free Space.
+Each page has a own header and content. Header is used to manage common data structure like PageID, PageType, Free Space. Content are implement different on each page type.
 
-To manager available page space, LiteDB use free list pages. This free list contains pages that can be used. When this spaces are less than a limit (different per page type) this page are remove from free list. This a simple way to reuse non full pages.
+#### Page free space
 
-#### Services
+Index pages and data pages contains a collection of elements (index nodes and data blocks). This pages can store data and keep with available space to more. To hold this free space on each page type, LiteDB implements free list pages.
+
+Free list are a double linked list, sorted by available space. When database need a page to store data use this list to search first available page. After this, `PagerService` fix page order or remove from free list if there is no more space on page.
+
+To create near data related, each collection contains an data free list. So, in a data page, all data blocks are of same collection. The same occurs in indexes. Each index (on each collection) contains your own free list. This solution consume more disk space but are much faster to read/write operations because data are related and near one witch other. If you get all documents in a collection, database needs read less pages on disk.
+
+You can use `dump` command on shell to see all pages and basic information of each page. I used this to debug linked lists.
 
 ### Limits
 
@@ -23,35 +29,20 @@ To manager available page space, LiteDB use free list pages. This free list cont
 - FileStorage Id
 - FileStorage Max File Length
 
-- Index Name
-- Index value size
+- Index Name: Maximum of 30 cacharted 
+- Index key size: Any data that will be indexes must have at maximum of 512 bytes after BSON serialization
 
-- BSON document size
-- Nested Depth for BSON Documents
+- BSON document size: 1.044.224 bytes (~1Mb = 256 pages)
+- Nested Depth for BSON Documents: 20 
 
-- Page Size
-- DataPage Reserved Bytes
-- IndexPage Reserved Bytes
-- Database Max Size
+- Page Size: 4096 bytes
+- DataPage Reserved Bytes: 
+    - 2039 bytes
+- IndexPage Reserved Bytes: 100 bytes
+- Database Max Size: `UInt.MaxValue` * 4096 - 
+
 
 ====
 
-- database structures overview (pages, services)
-    - Document Growth
-    - file format
-    - database info
-- transactions
-- herança LiteDatabase
-- user versions
-- concurrence
-    - avoid dirty read
-    - concurrent read/write
-    - lock database / transaction
-    - windows locks - 250ms
-- journaling
-- recovery
-    - on open database
-    - journal file
 - limit and sizes (page-size, index-per-collection, document-size)
 - connection string
-- thread safe?
