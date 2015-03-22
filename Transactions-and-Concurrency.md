@@ -26,9 +26,35 @@ using(var db = new LiteDatabase("mydata.db"))
 
 ### Thead Safe
 
-### Inner transactions
+### Nested transactions
 
-- LiteDB supports inner transactions.
+LiteDB supports nested transactions. You can have many `BeginTrans()` and `Commit()` inside a transaction. All nested transaction just are treated like a simple stack. Only main `Commit()` will write all data in disk.
+
+But, if a `Rollback()` occurs during any transaction (main or nested) rollback command wil be executed and transaction stack are cleared.
+
+Exception inside write operation causes rollback.
+
+```C#
+using(var db = new LiteDatabase("mydata.db"))
+{
+    var col = db.GetCollection("customer");
+
+    db.BeginTrans();
+    col.Insert(new Customer { Id = 1, Name = "John" });
+
+    db.BeginTrans();
+    col.Insert(new Customer { Id = 2, Name = "Joana" });
+    db.Commit(); // Only remove last transaction of the stack 
+
+    col.Insert(new Customer { Id = 1, Name = "Foo Bar" }); // Causes index duplicate key
+
+    // An exception will be throw and a rollback will revert all data
+    // no data will be saved! 
+
+    db.Commit();
+}
+```
+
 - If a rollback are called during an inner transaction, outer transaction are rollback.
 - Any internal write operation error call `Rollback()`
 
