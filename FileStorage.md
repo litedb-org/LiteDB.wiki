@@ -56,7 +56,7 @@ db.FileStorage.Upload("$/photos/2014/picture-01.jpg", @"C:\Temp\picture-01.jpg")
 // Upload a file from a Stream
 db.FileStorage.Upload("$/photos/2014/picture-01.jpg", strem);
 
-// Find file reference only (no binary data downloaded yet) - returns null if not found
+// Find file reference only - returns null if not found
 LiteFileInfo file = db.FileStoage.FindById("$/photos/2014/picture-01.jpg");
 
 // Now, load binary data and save to file system
