@@ -1,60 +1,15 @@
-- database structures overview (pages, services)
-    - Document Growth
-    - file format
-    - database info
-- transactions
-- herança LiteDatabase
-- user versions
-- concurrence
-    - avoid dirty read
-    - concurrent read/write
-    - lock database / transaction
-    - windows locks - 250ms
-- journaling
-- recovery
-    - on open database
-    - journal file
-- limit and sizes (page-size, index-per-collection, document-size)
-- connection string
-- thread safe?
+LiteDB is an ACID (Atomicity, Consistency, Isolation, Durability) database, so your data transactions are always consistent across concurrency access.
 
+### Journaling
 
-# Repository pattern
+To guarantee data integrity and fail tolerance, LiteDB use a temporary file to write all changes before write on data file. Before write direct to disk, LiteDB create a temp file (called committed journal file) to store all dirty pages. The journal is always located in the same directory as the database file and has the same name as the database file except with the `-journal` appended.
 
-LiteDB architeture is ideal to work in repository pattern data access. You can write a class that inheriths `LiteDatabase` and add your collections as properties:
+- If there is any error during write journal file, the transaction are aborted - and no changes are made on original data file.
+- After write all committed pages on journal file, LiteDB starts writing this pages on your data file. If occur an error at this moment, your data file is corrupted because not all pages was write. LiteDB needs re-write all pages again, using journal file. This recovery operation occurs when you try open database next time.
+- When all operation end journal file is deleted.
+
+Journaling is enabled by default. You can disable on string connection to get a fast write operations with some risk!
 
 ```C#
-public class MyDB : LiteDatabase
-{
-    public MyDB()
-        : this (@"C:\Temp\mydatabase.db")
-    {
-    }
-    
-    private LiteCollection<Customer> _customers;
-    
-    public LiteCollection<Customer> Customers
-    {
-        get { return _customers ?? (_customers = this.GetCollection<Customer>("customers")); } 
-    }
-    
-    private LiteCollection<Order> _orders;
-    
-    public LiteCollection<Order> Orders
-    {
-        get { return _orders ?? (_orders = this.GetCollection<Order>("orders")); } 
-    }
-    
-}
-
-// later...
-
-using(var db = new MyDB())
-{
-    var cust = new Customer { Id = 123, Name = "John Doe" };
-    
-    db.Customers.Insert(cust);
-    
-    db.Customers.Delete(123);
-}
-```
+var db = new LiteDatabase("filename=mydata.db; journal=false");
+``` 
