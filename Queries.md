@@ -64,9 +64,9 @@ var result = collection
     }); // Transform
 ```
 
-### Count() and Exits()
+### Count() and Exists()
 
-This two methos are useful because you can count document (ou check if exits) without deserialize document. This methods use In
+These two methods are useful because you can count document (or check if exists) without deserializing document. This methods use In
 
 ```C#
 // This way is more efficient
