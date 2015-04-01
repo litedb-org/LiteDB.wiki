@@ -21,28 +21,49 @@ To create near data related, each collection contains an data free list. So, in 
 
 You can use `dump` command on shell to see all pages and basic information of each page. I used this to debug linked lists.
 
+### Connection String
+
+When you open a database file, you can just use file name as connection string or use more connection parameters like:
+
+- Filename: Database to open or create (if no exits). Required, `String`
+- Journal: If this database connection will be use journal mode (See [Journaling and Recovery](Journaling-and-Recovery)). Optional, `Boolean`, default: true
+- Timeout: Set timeout to wait a locked transaction. Optional, `Timespan`, default: 00:01:00
+- Version: Define database scheme version (See [Updating Database Version](Updating-Database-Version)). Optional, `Int`, default: 1 
+
+```C#
+// Get MyData.db from current path
+var db = new LiteDatabase("MyData.db");
+
+// Get string connection from <connectionStrings>
+var db = new LiteDatabase("userdb");
+
+// Hard code connection string
+var db = new LiteDatabase("filename=C:\Path\MyData.db; journal=false; version=5");
+```
+
 ### Limits
 
-- Collection Name
-- Documents per collections
-- Max Collections per Database
-- FileStorage Id
-- FileStorage Max File Length
-
-- Index Name: Maximum of 30 cacharted 
-- Index key size: Any data that will be indexes must have at maximum of 512 bytes after BSON serialization
-
+- Collection Name:
+    - Pattern: `A-Z`, `_-`, `0-9`
+    - Maxlength of 30 chars
+    - Case insensitive
+- Index Name: 
+    - Pattern: `A-Z`, `_-`, `0-9` (`.` for nested document)
+    - Maxlength of 30 chars
+    - Case sensitive
+- BsonDocument Key Name: 
+    - `A-Z`, `_-`, `0-9`
+    - Case sensitive
+- FileStorage FileId:
+    - Pattern: same used in file system path/file.
+    - Case sensitive
+- Collections: 256 collections per database
+- Documents per collections: `UInt.MaxValue`
+- FileStorage Max File Length: 2Gb per file
+- Index key size: 512 bytes after BSON serialization
 - BSON document size: 1.044.224 bytes (~1Mb = 256 pages)
 - Nested Depth for BSON Documents: 20 
-
 - Page Size: 4096 bytes
-- DataPage Reserved Bytes: 
-    - 2039 bytes
-- IndexPage Reserved Bytes: 100 bytes
-- Database Max Size: `UInt.MaxValue` * 4096 - 
-
-
-====
-
-- limit and sizes (page-size, index-per-collection, document-size)
-- connection string
+- DataPage Reserved Bytes: 2039 bytes (like PCT FREE)
+- IndexPage Reserved Bytes: 100 bytes (like PCT FREE)
+- Database Max Length: In theory, `UInt.MaxValue` * PageSize (4096) = ~ Too big!
