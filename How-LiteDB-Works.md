@@ -38,7 +38,7 @@ var db = new LiteDatabase("MyData.db");
 var db = new LiteDatabase("userdb");
 
 // Hard code connection string
-var db = new LiteDatabase("filename=C:\Path\MyData.db; journal=false; version=5");
+var db = new LiteDatabase("filename=C:\Path\mydb.db; journal=false; version=5");
 ```
 
 ### Limits
