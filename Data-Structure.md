@@ -45,7 +45,7 @@ LiteDB use a subset only of [BSON data types](http://bsonspec.org/spec.html). Se
 
 ### JSON Extended
 
-To serialize a document to JSON, LiteDB use a extended version of JSON to not loose any BSON type information that not exists in JSON. Extended data type is represent as an embedded document, using inital `$` key and value as string.
+To serialize a document to JSON, LiteDB use a extended version of JSON to not lose any BSON type information that not exists in JSON. Extended data type is represent as an embedded document, using inital `$` key and value as string.
 
 |BSON data type|JSON representation                                   |Description                        |
 |--------------|------------------------------------------------------|-----------------------------------|
