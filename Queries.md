@@ -1,11 +1,11 @@
-In LiteDB, collections can query document using index and full search. To make queries, you can use:
+In LiteDB, queries must have an index on search field to find documents. If there is no index on field, LiteDB auto create a new index with default options. To make queries, you can use:
 
 - `Query` static helper class
 - Using LINQ expressions
 
 ### Query implementations
 
-`Query` is an abstract class that has many implementations in LiteDB. Each implementation gives a different criteria operation that can be used to query documents. Queries works for indexes seek and full document scan (when there is no index).
+`Query` is an abstract class that has many implementations in LiteDB. Each implementation gives a different criteria operation that can be used to query documents.
 
 - **`Query.All`** - Returns all documents. Can be specified an index field to read in ascending or descending index order.
 - **`Query.EQ`** - Find document are equals (==) to value.
@@ -15,7 +15,7 @@ In LiteDB, collections can query document using index and full search. To make q
 - **`Query.In`** - Find documents that are equals of listed values.
 - **`Query.Not`** - Find documents that are NOT equals (!=) to value.
 - **`Query.StartsWith`** - Find documents that strings starts with value. Valid only for string data type.
-- **`Query.Contains`** - Find documents that strings contains value. Valid only for string data type. This query do not use index, only full scan implementation (slow for many documents).
+- **`Query.Contains`** - Find documents that strings contains value. Valid only for string data type. This query do index search, only index scan (slow for many documents).
 - **`Query.And`** - Apply intersection between two queries results. 
 - **`Query.Or`** - Apply union between two queries results. 
 
@@ -31,8 +31,9 @@ var results = collection.Find(Query.And(
 var results = collection.Find(Query.StartsWith("Name", "Jo"));
 ```
 
-All queries must be:
+In all queries:
 
+- **Field** must have an index (by using `EnsureIndex` or `[BsonIndex]` attribute. See [[Indexes]]). If there is no index, LiteDB will create a new index on the fly.
 - **Field** name on left side, **Value** (or values) on right side
 - Queries are executed in `BsonDocument` class before map to your object. You need use `BsonDocument` field name and BSON types values. If you are using a custom `ResolvePropertyName` or `[BsonField]` attribute, you must use your document field name and not property name. See [Object Mapping](Object-Mapping).
 - LiteDB does not support values as expressions, like `CreationDate == DueDate`.
