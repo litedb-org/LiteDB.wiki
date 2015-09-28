@@ -1,7 +1,7 @@
-LiteDB supports POCO classes as strong types documents. When you get `LiteCollection` instance from `LiteDatabase.GetCollection<T>` you can set `<T>` type. This type will be your document type. If this `<T>` was different than `BsonDocument`, LiteDB internal maps your class to `BsonDocument`. To do this, LiteDB uses `BsonMapper` class:
+LiteDB supports POCO classes as strong types documents. When you get `LiteCollection` instance from `LiteDatabase.GetCollection<T>` you can set `<T>` type. This type will be your document type. If this `<T>` was different than `BsonDocument`, LiteDB internally maps your class to `BsonDocument`. To do this, LiteDB uses the `BsonMapper` class:
 
 ```C#
-// Simple strong type document
+// Simple strongly-typed document
 public class Customer
 {
     public ObjectId CustomerId { get; set; }
@@ -18,20 +18,20 @@ var schemelessCollection = db.GetCollection("customer"); // <T> is BsonDocument
 
 ### Mapper conventions
 
-`BsonMapper.ToDocument()` auto convert each property class in a document field following this conventions:
+`BsonMapper.ToDocument()` auto converts each property of a class to a document field following these conventions:
 
-- Classes must be public with a public non-parameter constructor
+- Classes must be public with a public default constructor (a constructor which takes no arguments)
 - Properties must be public
 - Properties can be read-only or read/write
 - Class must have an `Id` property, `<ClassName>Id` property or any property with `[BsonId]` attribute
-- A property can be decorated with `[BsonIgnore]` to not be mapped to document
-- A property can be decorated with `[BsonField]` to have a custom name field
+- A property can be decorated with `[BsonIgnore]` to not be mapped to a document field
+- A property can be decorated with `[BsonField]` to customize the name of the document field
 - No circular references allowed
-- Max of 20 depth inner classes
+- Max depth of 20 inner classes
 - Class fields are not converted to document
-- `BsonMapper` use a global instance that cache mapping information for a better performance. This instance is on `LiteDatabase.Mapper` property too.
+- `BsonMapper` use a global instance that caches mapping information for better performance. This instance is on `LiteDatabase.Mapper` property too.
 
-In addition of basic BSON types, `BsonMapper` maps others .NET types to BSON data type:
+In addition to basic BSON types, `BsonMapper` maps others .NET types to BSON data type:
 
 |.NET type                 |BSON type     |
 |--------------------------|--------------|
@@ -99,7 +99,7 @@ var doe = doc["customerLastName"].AsString;
 
 ### AutoId
 
-By default, typed documents will recive an auto **Id** value on insert. LiteDB support auto-id for this data types: 
+By default, typed documents will receive an auto **Id** value on insert. LiteDB support auto-id for this data types: 
 
 |.NET data type  |New Value                                     |
 |----------------|----------------------------------------------|
@@ -107,7 +107,7 @@ By default, typed documents will recive an auto **Id** value on insert. LiteDB s
 |`Guid`          |`Guid.NewGuid()`                              |
 |`Int32`         |Auto-increment, per collection, starting in 1 |
 
-But if you don't use or want another data type for **Id**, you can set previously:
+But if you don't want to use any of the built-in methods, or want another data type for **Id**, you can set it yourself:
 
 ```C#
 var customer = new Customer { Id = "john-doe", Name = "John Doe" };
@@ -129,11 +129,11 @@ public class Calendar
 ```
 
 - `isEmpty` returns true to indicate when this type is considerate empty. In this example, zero will be empty value.
-- `newId` returns new id value. Gets `LiteCollection<BsonDocument>` instance as input parameter if you need use.
+- `newId` returns new id value. Gets `LiteCollection<BsonDocument>` instance as input parameter that you may use to determine the new Id. In this example, the collection is ignored and the current Ticks value is returned.
 
 ### Index definition
     
-`BsonMapper` support index definition direct on property using `[BsonIndex]` attribute. You can define index options like, `Unique` or `IgnoreCase`. This is useful to avoid always call `col.EnsureIndex("field")` before run a query.
+`BsonMapper` supports index definition direct on a property using the `[BsonIndex]` attribute. You can define index options like, `Unique` or `IgnoreCase`. This is useful to avoid always needing to call `col.EnsureIndex("field")` before running a query.
 
 ```C#
 public class Customer
@@ -143,7 +143,7 @@ public class Customer
     [BsonIndex]
     public string Name { get; set; }
     
-    [BsonIndex(new IndexOptions { Unique = true, IgnoreCase = false, RemoveAccents = false })]
+    [BsonIndex(new IndexOptions { Unique = true, EmptyStringToNull = false, RemoveAccents = false })]
     public string Email { get; set; }
 }
 ```
@@ -158,6 +158,6 @@ public class Customer
 |`TrimWhitespace`     |true   |Store string on index removing trimming spaces    |
 |`EmptyStringToNull`  |true   |If string is empty, convert to `Null`             |
 
-To get better performance, `[BsonIndex]` checks only if index exists but do not check if you are changing options. To change an index option in a existing index you must run `EnsureIndex` with new index options. This method drop current index and create a new one with new options.
+To get better performance, `[BsonIndex]` checks only if the index exists, but does not check if you are changing options. To change an index option in a existing index you must run `EnsureIndex` with the new index options. This method drops the current index and creates a new one with the new options.
 
-Do not use `[BsonIndex]` attribute on your **Id** primary key property. This property already has an unique index with default options.
+Do not use `[BsonIndex]` attribute on your **Id** primary key property. This property already has an unique index with the default options.
