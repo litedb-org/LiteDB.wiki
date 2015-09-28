@@ -38,7 +38,7 @@ About .NET classes
     - Each array item can have different BSON type objects
 - `BsonDocument`
     - Missing fields always return `BsonValue.Null` value
-    - `Set` and `Get` methods can be used with dotted notation for access/create inner documents
+    - `Set` and `Get` methods can be used with dotted notation to access/create inner documents
 
 ```C#
 // Testing BSON value data type
