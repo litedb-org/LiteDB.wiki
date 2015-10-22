@@ -1,4 +1,4 @@
-LiteDB supports POCO classes to strongly type documents. When you get `LiteCollection` instance from `LiteDatabase.GetCollection<T>` you can set `<T>` type. This type will be your document type. If this `<T>` was different than `BsonDocument`, LiteDB internally maps your class to `BsonDocument`. To do this, LiteDB uses the `BsonMapper` class:
+LiteDB supports POCO classes to strongly type documents. When you get a `LiteCollection` instance from `LiteDatabase.GetCollection<T>`, `<T>` will be your document type. If `<T>` is not a `BsonDocument`, LiteDB internally maps your class to `BsonDocument`. To do this, LiteDB uses the `BsonMapper` class:
 
 ```C#
 // Simple strongly-typed document
