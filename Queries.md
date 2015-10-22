@@ -1,11 +1,11 @@
-In LiteDB, queries must have an index on search field to find documents. If there is no index on field, LiteDB auto create a new index with default options. To make queries, you can use:
+In LiteDB, queries must have an index on the search field to find documents. If there is no index on the field, LiteDB auto creates a new index with default options. To make queries, you can use:
 
 - `Query` static helper class
 - Using LINQ expressions
 
 ### Query implementations
 
-`Query` is an abstract class that has many implementations in LiteDB. Each implementation gives a different criteria operation that can be used to query documents.
+`Query` is an static class that creates query criteria. Each method a different criteria operation that can be used to query documents.
 
 - **`Query.All`** - Returns all documents. Can be specified an index field to read in ascending or descending index order.
 - **`Query.EQ`** - Find document are equals (==) to value.
@@ -35,7 +35,7 @@ In all queries:
 
 - **Field** must have an index (by using `EnsureIndex` or `[BsonIndex]` attribute. See [[Indexes]]). If there is no index, LiteDB will create a new index on the fly.
 - **Field** name on left side, **Value** (or values) on right side
-- Queries are executed in `BsonDocument` class before map to your object. You need use `BsonDocument` field name and BSON types values. If you are using a custom `ResolvePropertyName` or `[BsonField]` attribute, you must use your document field name and not property name. See [Object Mapping](Object-Mapping).
+- Queries are executed in `BsonDocument` class before mapping to your object. You need to use the `BsonDocument` field name and BSON types values. If you are using a custom `ResolvePropertyName` or `[BsonField]` attribute, you must use your document field name and not the property name on your type. See [Object Mapping](Object-Mapping).
 - LiteDB does not support values as expressions, like `CreationDate == DueDate`.
 
 ### Find(), FindById(), FindOne() and FindAll()
@@ -47,9 +47,9 @@ Collections are 4 ways to return documents:
 - **`FindById`**: Returns `SingleOrDefault` result of `Find()` by using primary key `_id` index.
 - **`Find`**: Return documents using `Query` builder or LINQ expression on collection.
 
-`Find()` support `Skip` and `Limit` parameters. This operation are used in index level, so it's more efficient than in LINQ to object.
+`Find()` supports `Skip` and `Limit` parameters. These operations are used at the index level, so it's more efficient than in LINQ to Objects.
 
-`Find()` method returns an `IEnumerable` of documents. If you want do more complex filters, value as expressions, sorting or transforms results you can use LINQ to Object
+`Find()` method returns an `IEnumerable` of documents. If you want do more complex filters, value as expressions, sorting or transforms results you can use LINQ to Objects.
 
 ```C#
 collection.EnsureIndex(x => x.Name);
@@ -67,7 +67,7 @@ var result = collection
 
 ### Count() and Exists()
 
-These two methods are useful because you can count document (or check if exists) without deserializing document. This methods use In
+These two methods are useful because you can count documents (or check if a document exists) without deserializing the document. These methods use `In`
 
 ```C#
 // This way is more efficient
@@ -77,22 +77,22 @@ var count = collection.Count(Query.EQ("Name", "John Doe"));
 var count = collection.Find(Query.EQ("Name", "John Doe")).Count();
 ```
 
-- In the first count, LiteDB uses index to search and count indexes occurences of "Name = John" without deserialize + mapper document.
-- If `Name` field does not have an index, LiteDB will deserialize document but will not run mapper to object. Still fast then `Find().Count()`
-- Same idea if you use `Exists()`, witch are better than use `Count() >= 1`. Count need visit all matched results and `Exists()` stops on first match.
+- In the first count, LiteDB uses the index to search and count the number of index occurrences of "Name = John" without deserializing and mapping the document.
+- If the `Name` field does not have an index, LiteDB will deserialize the document but will not run the mapper. Still faster than `Find().Count()`
+- The same idea applies when using `Exists()`, which is again better than using `Count() >= 1`. Count needs to visit all matched results and `Exists()` stops on first match (similar to LINQ's `Any` extension method).
 
 ### Min() and Max()
 
-LiteDB use skip list implementation on indexes (See [Indexes](Indexes)). Collections offers `Min` and `Max` index values. The implementation is:
+LiteDB uses a skip list implementation for indices (See [Indexes](Indexes)). Collections offer `Min` and `Max` index values. The implementation is:
 
 - **`Min`** - Read head index node (MinValue BSON data type) and move to next node. This node is the lowest value in index. If index are empty, returns MinValue. Lowest value is not the first value!
 - **`Max`** - Read tail index node (MaxValue BSON data type) and move to previous node. This node is the highest value on index. If index are empty, returns MaxValue. Highest value is not the last value!
 
-This `Max` operation are used on `AutoId` for `Int32` types. It's fast to get this value because need read only 2 index nodes (tail + previous).
+This `Max` operation are used on `AutoId` for `Int32` types. It's fast to get this value because it needs to read only two index nodes (tail + previous).
 
 ### LINQ expressions
 
-LiteDB supports simple LINQ expression to be easy to write your queries. This LINQ works only with strong typed documents. But if you are working with `BsonDocument`, you need use classic `Query` class methods. 
+Some LiteDB methods support predicates to allow you to easily query strongly typed documents.  If you are working with `BsonDocument`, you need to use classic `Query` class methods. 
 
 ```C#
 var collection = db.GetCollection<Customer>("customer");
