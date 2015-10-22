@@ -1,4 +1,4 @@
-`BsonDocument` class are LiteDB implementation for documents. Internally, `BsonDocument` store key-values in a `Dictionary<string, BsonValue>`
+The `BsonDocument` class is LiteDB's implementation of documents. Internally, a `BsonDocument` stores key-value pairs in a `Dictionary<string, BsonValue>`.
 
 ```C#
 var customer = new BsonDocument();
@@ -16,20 +16,20 @@ About document field **keys**:
 - Keys must contains only letters, numbers or `_` and `-`
 - Keys are case-sensitive
 - Duplicate keys are not allowed
-- LiteDB keeps original key order, including mapped classes. The only exception is for `_id` field that will be always first field. 
+- LiteDB keeps the original key order, including mapped classes. The only exception is for `_id` field that will be always first field. 
 
 About document field **values**:
 
 - Values can be any BSON value data type: Null, Int32, Int64, Double, String, Embedded Document, Array, Binary, ObjectId, Guid, Boolean, DateTime, MinValue, MaxValue
-- Values has no size limit, but whole document are limited in 1Mb after BSON serialization. This size includes all extra bytes that are used on BSON
-- When a field is indexed, the value must be less then 512 bytes after BSON serialize.
+- When a field is indexed, the value must be less then 512 bytes after BSON serialization.
+- Non-indexed values themselves have no size limit, but the whole document is limited to 1Mb after BSON serialization. This size includes all extra bytes that are used by BSON.
 - `_id` field cannot be: `Null`, `MinValue` or `MaxValue`
 - `_id` is unique indexed field, so value must be less then 512 bytes
 
 About .NET classes
 
 - `BsonValue` 
-    - This class hold any BSON data type, including null, array or document.
+    - This class can hold any BSON data type, including null, array or document.
     - Has implicit constructor to all supported .NET data types
     - Value never changes
     - `RawValue` property that returns internal .NET object instance
@@ -48,4 +48,4 @@ if(customer["Name"].IsString) { ... }
 string str = customer["Name"].AsString;
 ```
 
-To use others .NET data types you need `BsonMapper` class.
+To use other .NET data types you need a custom `BsonMapper` class.
