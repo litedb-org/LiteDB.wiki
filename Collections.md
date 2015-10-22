@@ -1,14 +1,16 @@
-Documents are stored and organized in collections. `LiteCollecition` is a generic class to manager collections in LiteDB. Each collection must have a unique name:
+Documents are stored and organized in collections. `LiteCollecition` is a generic class to manage collections in LiteDB. Each collection must have a unique name:
 
 - Contains only letters, numbers and `_`
-- Collection name are **case insensitive**
-- Collection name starting with `_` are reserved for internal use
+- Collection names are **case insensitive**
+- Collection names starting with `_` are reserved for internal use
 
-LiteDB support up to 256 collections per database. Collections are auto created on first `Insert` or `EnsureIndex` operation. Run a query, delete or update a document in a non existing collection do not create one.
+LiteDB supports up to 256 collections per database. 
 
-`LiteCollection` is a generic class that can be used with `<T>` as `BsonDocument` for schemaless documents or a strong typed class. This setting force some paramters to be typed (like `Insert` or `Find`). Behind the scene, LiteDB converts your strong type class to generic `BsonDocument` and all operation use the this generic document.
+Collections are auto created on first `Insert` or `EnsureIndex` operation. Running a query, delete or update on a document in a non existing collection does not create one.
 
-In this example, both codes produce the same results.
+`LiteCollection<T>` is a generic class that can be used with `<T>` as `BsonDocument` for schema-less documents.  Internally LiteDB converts `T` to `BsonDocument` and all operations use the this generic document.
+
+In this example, both code snippets produce the same results.
 
 ```C#
 // Strong Type Class
@@ -43,8 +45,7 @@ using(var db = new LiteDatabase("mydb.db"))
     var customer = col.FindOne(Query.EQ("Name", "john doe"));
 }
 ```
-
-This methods are in `LiteDatabase` instance:
+# LiteDatabase API Instance Methods
 
 - **`GetCollection<T>`** - This method returns a new instance of `LiteCollection`. If `<T>` if ommited, `<T>` is `BsonDocument`. This is the only way to get a collection instance.
 - **`RenameCollection`** - Rename a collection name only - do not change any document
@@ -52,12 +53,10 @@ This methods are in `LiteDatabase` instance:
 - **`GetCollectionNames`** - Get all collections names in database
 - **`DropCollection`** - Delete all documents, all indexes and the collection reference on database
 
-### LiteCollection API
+### LiteCollection API Instance Methods
 
-This methods are in `LiteCollection` instance:
-
-- **`Insert`** - Insert a new document or an `IEnumberable` of documents. If your document has no `_id` field, create a new one using `ObjectId`. If you have a mapped object can be used `AutoId`. See [Object Mapping](Object-Mapping)
-- **`InsertBulk`** - Used for insert a high volume of documents. Break documents in batchs and control transaction per batch. Keeps low use of memory cleaning cache after each batch inserted.
+- **`Insert`** - Inserts a new document or an `IEnumberable` of documents. If your document has no `_id` field, Insert will create a new one using `ObjectId`. If you have a mapped object, `AutoId` can be used. See [Object Mapping](Object-Mapping)
+- **`InsertBulk`** - Used for inserting a high volume of documents. Breaks documents into batches and controls transaction per batch. This method keeps memory usage low by cleaning the acache after each batch inserted.
 - **`Update`** - Update one document identified by `_id` field. If not found, returns false
 - **`Delete`** - Delete document by `_id` or by a `Query` result. If not found, returns false
 - **`Find`** - Find documents using LiteDB queries. See [Query](Query)
@@ -66,7 +65,7 @@ This methods are in `LiteCollection` instance:
 
 ### Using `DbRef<T>`
 
-LiteDB is a document database, so there is no JOIN between collections. If you need reference a document in another document you can use `DbRef<T>`. This document reference can be loaded during query run or later.
+LiteDB is a document database, so there is no JOIN between collections. If you need reference a document in another document you can use `DbRef<T>`. This document reference can be loaded when a query is run, or after.
 
 ```C#
 public class Customer
