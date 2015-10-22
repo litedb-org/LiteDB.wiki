@@ -1,4 +1,4 @@
-LiteDB store data as documents, which are JSON-like field and value pairs. Documents are a schemaless data structure. Each document has your data and structure together.
+LiteDB stores data as documents, which are JSON-like field and value pairs. Documents are a schema-less data structure. Each document has your data and structure together.
 
 ```JS
 {
@@ -18,13 +18,13 @@ LiteDB store data as documents, which are JSON-like field and value pairs. Docum
 - `createDate` contains a `DateTime` value
 - `phones` contains an array of `String`
 
-LiteDB stores documents in collections. A collection is a group of related documents that have a set of shared common indexes. Collections are analogous to a table in relational databases.
+LiteDB stores documents in collections. A collection is a group of related documents that have a set of shared indices. Collections are analogous to a table in relational databases.
 
 ### BSON
 
-LiteDB store documents in BSON data format (BSON are Binary JSON). BSON is a binary representation of JSON with additional type information. In the documents, the value of a field can be any of the BSON data types, including other documents, arrays, and arrays of documents. BSON is a fast and simple way to serialize documents in binary format.
+LiteDB stores documents in the BSON (Binary JSON) data format. BSON is a binary representation of JSON with additional type information. In the documents, the value of a field can be any of the BSON data types, including other documents, arrays, and arrays of documents. BSON is a fast and simple way to serialize documents in binary format.
 
-LiteDB use a subset only of [BSON data types](http://bsonspec.org/spec.html). See all supported LiteDB BSON data types and .NET equivalent.
+LiteDB uses only a subset of [BSON data types](http://bsonspec.org/spec.html). See all supported LiteDB BSON data types and .NET equivalent.
 
 |BSON Type |.NET type                                                   |
 |----------|------------------------------------------------------------|
@@ -45,7 +45,7 @@ LiteDB use a subset only of [BSON data types](http://bsonspec.org/spec.html). Se
 
 ### JSON Extended
 
-To serialize a document to JSON, LiteDB use a extended version of JSON to not lose any BSON type information that not exists in JSON. Extended data type is represent as an embedded document, using inital `$` key and value as string.
+To serialize a document to JSON, LiteDB uses an extended version of JSON so as not to lose any BSON type information that does not exist in JSON. Extended data type is represented as an embedded document, using an initial `$` key and value as string.
 
 |BSON data type|JSON representation                                   |Description                        |
 |--------------|------------------------------------------------------|-----------------------------------|
@@ -57,7 +57,7 @@ To serialize a document to JSON, LiteDB use a extended version of JSON to not lo
 |MinValue      |`{ "$minValue": "1" }`                                |                                   |
 |MaxValue      |`{ "$maxValue": "1" }`                                |                                   |
 
-LiteDB implements JSON in `JsonSerializer` static class. Serialize and deserialize used only `BsonValue` as input/output. If you want convert your object type, you need use `BsonMapper` before.
+LiteDB implements JSON in its `JsonSerializer` static class. Serialize and deserialize only accepts `BsonValue`s as input/output. If you want convert your object type to a BsonValue, you need use a `BsonMapper`.
 
 ```C#
 var customer = new Customer { Id = 1, Name = "John Doe" };
@@ -67,7 +67,7 @@ var doc = BsonMapper.Global.ToDocument(customer);
 var jsonString = JsonSerialize.Serialize(doc, pretty, includeBinaryData);
 ```
 
-`JsonSerialize` also supports `TextReader` and `TextWriter` to read/write direct from a file or `Stream`.
+`JsonSerialize` also supports `TextReader` and `TextWriter` to read/write directly from a file or `Stream`.
 
 ### ObjectId
 
@@ -78,9 +78,9 @@ var jsonString = JsonSerialize.Serialize(doc, pretty, includeBinaryData);
 - `Pid`: Process id (2 bytes)
 - `Increment`: A counter, starting with a random value (3 bytes)
 
-In LiteDB, documents stored in a collection require a unique `_id` field that acts as a primary key. Because `ObjectIds` are small, most likely unique, and fast to generate, LiteDB uses `ObjectIds` as the default value for the `_id` field if the `_id` field is not specified.
+In LiteDB, documents are stored in a collection that requires a unique `_id` field that acts as a primary key. Because `ObjectIds` are small, most likely unique, and fast to generate, LiteDB uses `ObjectIds` as the default value for the `_id` field if the `_id` field is not specified.
 
-Unlike Guid data type, ObjectId are a sequencial number, so it's a better solution on indexing. ObjectId use hexa numbers to be represented in string
+Unlike the Guid data type, ObjectIds are sequential, so it's a better solution for indexing. ObjectIds use hexadecimal numbers represented as strings.
 
 ```C#
 
