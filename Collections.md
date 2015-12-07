@@ -1,4 +1,4 @@
-Documents are stored and organized in collections. `LiteCollecition` is a generic class to manage collections in LiteDB. Each collection must have a unique name:
+Documents are stored and organized in collections. `LiteCollection` is a generic class to manage collections in LiteDB. Each collection must have a unique name:
 
 - Contains only letters, numbers and `_`
 - Collection names are **case insensitive**
