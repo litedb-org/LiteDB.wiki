@@ -2,7 +2,7 @@ LiteDB is a simple, fast and lightweight embedded .NET document database. LiteDB
 
 ### How to install
 
-LiteDB is a serverless database, so there is no install. Just copy [LiteDB.dll](https://github.com/mbdavid/LiteDB/releases) into your Bin folder and add it as Reference. Or, if you prefer, you can install via NuGet: `Install-Package LiteDB`. If you are running in a web environment, be sure that your IIS user has write permission to the data folder.
+LiteDB is a serverless database, so there is no installation. Just copy [LiteDB.dll](https://github.com/mbdavid/LiteDB/releases) into your Bin folder and add it as Reference. Or, if you prefer, you can install via NuGet: `Install-Package LiteDB`. If you are running in a web environment, make sure that your IIS user has write permission to the data folder.
 
 ### First example
 
@@ -18,10 +18,10 @@ public class Customer
     public bool IsActive { get; set; }
 }
 
-// Open database (or create if not exits)
+// Open database (or create if doesn't exist)
 using(var db = new LiteDatabase(@"C:\Temp\MyData.db"))
 {
-	// Get a collection (or create, if not exits)
+	// Get a collection (or create, if doesn't exist)
 	var col = db.GetCollection<Customer>("customers");
 
     // Create your new customer instance
@@ -32,7 +32,7 @@ using(var db = new LiteDatabase(@"C:\Temp\MyData.db"))
         IsActive = true
     };
 	
-	// Insert new customer document (Id will be auto-increment generate)
+	// Insert new customer document (Id will be auto-incremented)
 	col.Insert(customer);
 	
 	// Update a document inside a collection
@@ -50,7 +50,7 @@ using(var db = new LiteDatabase(@"C:\Temp\MyData.db"))
 
 ### Working with files
 
-Need store files? No problem: use FileStorage.
+Need to store files? No problem: use FileStorage.
 
 ```C#
 // Upload a file from file system to database
