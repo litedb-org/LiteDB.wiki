@@ -16,7 +16,7 @@ About document field **keys**:
 - Keys must contains only letters, numbers or `_` and `-`
 - Keys are case-sensitive
 - Duplicate keys are not allowed
-- LiteDB keeps the original key order, including mapped classes. The only exception is for `_id` field that will be always first field. 
+- LiteDB keeps the original key order, including mapped classes. The only exception is for `_id` field that will always be the first field. 
 
 About document field **values**:
 
