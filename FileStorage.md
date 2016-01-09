@@ -1,8 +1,8 @@
-To keep it's memory profile slim, LiteDB has a limited document size of 1Mb. For text documents, this is a huge size. But for many binary files, 1Mb is too small. LiteDB therefore implements `FileStorage`, a custom collection to store files and streams.
+To keep its memory profile slim, LiteDB has a limited document size of 1Mb. For text documents, this is a huge size. But for many binary files, 1Mb is too small. LiteDB therefore implements `FileStorage`, a custom collection to store files and streams.
 
 LiteDB uses two special collections to split file content in chunks:
 
-- `_files` collection store file reference and metadata only
+- `_files` collection stores file reference and metadata only
 
 ```JS
 {
@@ -15,7 +15,7 @@ LiteDB uses two special collections to split file content in chunks:
 }
 ```
 
-- `_chunks` collection stores binary data in 1MB each chunck.
+- `_chunks` collection stores binary data in 1MB chunks.
 
 ```JS
 {
@@ -36,7 +36,7 @@ Files are identified by an `_id` string value, with following rules:
 - Starts with a letter, number, `_`, `-`, `$`, `@`, `!`, `+`, `%`, `;` or `.`
 - If contains a `/`, must be sequence with chars above 
 
-To better organize many files, you can use `_id` as a `directory/file_id`. This will be a great solution to quickly find all files in a directory using `Find` method.
+To better organize many files, you can use `_id` as a `directory/file_id`. This will be a great solution to quickly find all files in a directory using the `Find` method.
 
 Example: `$/photos/2014/picture-01.jpg`
 
