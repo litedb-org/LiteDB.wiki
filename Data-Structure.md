@@ -24,7 +24,7 @@ LiteDB stores documents in collections. A collection is a group of related docum
 
 LiteDB stores documents in the BSON (Binary JSON) data format. BSON is a binary representation of JSON with additional type information. In the documents, the value of a field can be any of the BSON data types, including other documents, arrays, and arrays of documents. BSON is a fast and simple way to serialize documents in binary format.
 
-LiteDB uses only a subset of [BSON data types](http://bsonspec.org/spec.html). See all supported LiteDB BSON data types and .NET equivalent.
+LiteDB uses only a subset of [BSON data types](http://bsonspec.org/spec.html). See all supported LiteDB BSON data types and .NET equivalents.
 
 |BSON Type |.NET type                                                   |
 |----------|------------------------------------------------------------|
@@ -93,6 +93,6 @@ var date = id.CreationTime;
 Debug.Print(id);
 "507h096e210a18719ea877a2"
 
-// Create a instance based on hex representation
+// Create an instance based on hex representation
 var nid = new ObjectId("507h096e210a18719ea877a2");
 ```
