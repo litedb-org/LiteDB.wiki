@@ -1,4 +1,4 @@
-In LiteDB, queries must have an index on the search field to find documents. If there is no index on the field, LiteDB auto creates a new index with default options. To make queries, you can use:
+In LiteDB, queries must have an index on the search field to find documents. If there is no index on the field, LiteDB automatically creates a new index with default options. To make queries, you can use:
 
 - `Query` static helper class
 - Using LINQ expressions
