@@ -2,9 +2,9 @@ LiteDB improves search performance by using indices on document fields. Each ind
 
 ### Index Implementation
 
-LiteDB uses the a simple index solution: **Skip Lists**. Skip list are a double linked sorted list with up to 32 levels. Skip list are super easy to implement (only 15 lines of code) and statisticly balanced. The results are great: insert and find results has average of O(ln n) = 1 milion of documents = 13 steps. If you want to know more about skip list, see [this great video](https://www.youtube.com/watch?v=kBwUoWpeH_Q). 
+LiteDB uses the a simple index solution: **Skip Lists**. Skip lists are double linked sorted list with up to 32 levels. Skip lists are super easy to implement (only 15 lines of code) and statistically balanced. The results are great: insert and find results has an average of O(ln n) = 1 milion of documents = 13 steps. If you want to know more about skip lists, see [this great video](https://www.youtube.com/watch?v=kBwUoWpeH_Q). 
 
-Documents are schema-less, even if they are in a same collection. So, you can create an index on a field that can be one type in one document and other type in another document. When you have a field with different types, LiteDB compares type only. Each type has an order:
+Documents are schema-less, even if they are in the same collection. So, you can create an index on a field that can be one type in one document and another type in another document. When you have a field with different types, LiteDB compares only the types. Each type has an order:
 
 |BSON Type            |Order|
 |---------------------|-----|
@@ -21,7 +21,7 @@ Documents are schema-less, even if they are in a same collection. So, you can cr
 |DateTime             |11   |
 |MaxValue             |12   |
 
-- Numbers (Int32, Int64 or Double) have same order. If you mix this numbers types in a same document field, LiteDB will convert them to Double when comparing.
+- Numbers (Int32, Int64 or Double) have the same order. If you mix these number types in the same document field, LiteDB will convert them to Double when comparing.
 
 ### IndexOptions
 
@@ -37,9 +37,9 @@ Note: a change to an index value **does not** effect the indexed document's fiel
 
 ### EnsureIndex()
 
-Indices are created via `LiteCollection.EnsureIndex`. This instance method ensures an index: create the index if it does not exist, re-create if the index options are different from the existing index, or do nothing if the index is unchanged.
+Indices are created via `LiteCollection.EnsureIndex`. This instance method ensures an index: create the index if it does not exist, re-creates if the index options are different from the existing index, or does nothing if the index is unchanged.
 
-Another way to ensure the creation of an index is to use the `[BsonIndex]` class attribute. This attribute will be read and runs an `EnsureIndex` the first time you query. For performance reasons, this way do not checks only if index exists and no index options changes. 
+Another way to ensure the creation of an index is to use the `[BsonIndex]` class attribute. This attribute will be read and will run `EnsureIndex` the first time you query. For performance reasons, this method checks only if the index exists and no index options have changed. 
 
 Indices are identified by document field name. LiteDB only supports 1 field per index, but this field can be any BSON type, even an embedded document.
 
@@ -58,10 +58,10 @@ Indices are identified by document field name. LiteDB only supports 1 field per 
 - You can use `EnsureIndex("Address")` to create an index to all `Address` embedded document
 - Or `EnsureIndex("Address.Street")` to create an index on `Street` using dotted notation
 - Indices are executed as `BsonDocument` fields. If you are using a custom `ResolvePropertyName` or `[BsonField]` attribute, you must use your document field name and not the property name. See [Object Mapping](Object-Mapping).
-- You can use a lambda expression to define an index field in strong typed collection: `EnsureIndex(x => x.Name)`
+- You can use a lambda expression to define an index field in a strongly typed collection: `EnsureIndex(x => x.Name)`
 
 ### Limitations
 
 - Index values must have less than 512 bytes (after BSON serialization)
-- Max of 16 indexes per collections - including `_id` primary key
+- Max of 16 indexes per collections - including the `_id` primary key
 - `[BsonIndex]` is not supported in embedded documents
