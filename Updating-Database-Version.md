@@ -29,7 +29,7 @@ public class AppDB : LiteDatabase
 }
 ```
 
-When you need open you database, just add `version` command in string connection.
+When you need to open your database, just add a `version` command in the connection string.
 
 ```C#
 using(var db = new AppDB("filename=user.db;version=1"))
@@ -38,7 +38,7 @@ using(var db = new AppDB("filename=user.db;version=1"))
 }
 ```
 
-And, when you need update your database structure, just change version number (must be increased):
+And, when you need to update your database structure, just change increase the version number:
 
 ```C#
 using(var db = new AppDB("filename=user.db;version=2"))
