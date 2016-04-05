@@ -1,15 +1,15 @@
-LiteDB is has a scheme less data structure. But what happens if you need initialize your database with some data in first time use? And if your database must be update (after deploy your app) and you don't know witch version user datafile is?
+LiteDB is has a scheme less data structure. But what happens if you need initialize your database with some data in first time use? And if your database must be update (after deploy your app) and you don't know which version user datafile is?
 
-LiteDB implement an user version database. User version is an **integer** that starts with 1 and can be updated in string connection when you need update your database. User version do not allow double value or letters, so use only positive integers. LiteDB doesn't use this number in any other place.
+LiteDB implements a user version database. User version is an **integer** that starts with 1 and can be updated in string connection when you need update your database. User version do not allow double value or letters, so use only positive integers. LiteDB doesn't use this number in any other place.
 
 This resource exists in many embedded databases, like [SQLLite](http://www.sqlite.org/pragma.html#pragma_schema_version) and web [IndexedDb](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API/Using_IndexedDB) or Entity Framework (Migrations).
 
-To use user version you must create a class that implements `LiteDatabase` and override `OnVersionUpdate` virtual method.
+To use the user version you must create a class that implements `LiteDatabase` and override `OnVersionUpdate` virtual method.
 
 ```C#
 public class AppDB : LiteDatabase
 {
-    public VersionDB(string connectionString) : base(connectionString) { }
+    public AppDB(string connectionString) : base(connectionString) { }
 
     protected override void OnVersionUpdate(int newVersion)
     {
