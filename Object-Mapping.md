@@ -48,7 +48,7 @@ In addition to basic BSON types, `BsonMapper` maps others .NET types to BSON dat
 - `Nullable<T>` are accepted. If value is `null` the BSON type is Null, otherwise the mapper will use `T`.
 - For `IDictionary<K, T>`, `K` key must be `String` or simple type (convertible using `Convert.ToString(..)`). 
 
-#### Register a custom type
+#### Register a custom type (Needs updating as BsonMapper.Global is not available in LiteDB 2.0)
 
 You can register your own map function, using the `RegisterType<T>` instance method. To register, you need to provide both serialize and deserialize functions.
 
