@@ -90,6 +90,7 @@ public class DatabaseSubclass : LiteDatabase {
 			.DbRef(x => x.Customers, "CustomersCollection" );
 	}
 }
+```
 
 ### Mapping a reference on or after a query
 ```C#
