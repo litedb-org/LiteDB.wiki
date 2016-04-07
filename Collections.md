@@ -65,8 +65,33 @@ using(var db = new LiteDatabase("mydb.db"))
 
 ### Using `DbRef<T>`
 
-LiteDB is a document database, so there is no JOIN between collections. If you need reference a document in another document you can use `DbRef<T>`. This document reference can be loaded when a query is run, or after.
+LiteDB is a document database, so there is no JOIN between collections. If you need reference a document in another document you can use `DbRef<T>`. This document reference can be loaded when the database is initialized or when a query is run, or after a query is finished.
 
+
+### Mapping a reference on database initialization
+```C#
+public class Customer
+{
+    public int CustomerId { get; set; }
+    public string Name { get; set; }
+}
+
+public class Order
+{
+    [BsonId]
+    public int OrderNumber { get; set; }
+    public DateTime OrderDate { get; set; }
+    public Customer[] Customers { get; set; }
+}
+
+public class DatabaseSubclass : LiteDatabase {
+	protected override void OnModelCreating(BsonMapper mapper) {
+		mapper.Entity<Order>()
+			.DbRef(x => x.Customers, "CustomersCollection" );
+	}
+}
+
+### Mapping a reference on or after a query
 ```C#
 public class Customer
 {
