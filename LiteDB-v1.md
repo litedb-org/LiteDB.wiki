@@ -2,33 +2,10 @@
 
 Welcome to LiteDB documentation Wiki pages. Here you will find all information you need to know better LiteDB and how you can work.
 
-#### Table of Content
+>
+> Documentation for v 1.x
+>
 
-- [Getting Started](Getting-Started)
-
-**Data Modeling**
-- [Data Structure](Data-Structure)
-- [BsonDocument](BsonDocument)
-- [Object Mapping](Object-Mapping)
-- [Collections](Collections)
-- [FileStorage](FileStorage)
-
-**Index**
-- [Using Indexes](Indexes)
-    
-**Query**
-- [Query Documents](Queries)
-
-**Database**
-- [How LiteDB Works](How-LiteDB-Works)
-- [Updating Database Version](Updating-Database-Version)    
-- [Transactions / Concurrency](Transactions-and-Concurrency)
-- [Journaling / Recovery](Journaling-and-Recovery)
-
-**Shell**
-- [Using Shell](Shell)
-
-============================================================================
 ## Getting Started
 
 LiteDB is a simple, fast and lightweight embedded .NET document database. LiteDB was inspired by the MongoDB database and its API is very similar to MongoDB's official .NET API.
