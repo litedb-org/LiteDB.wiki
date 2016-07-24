@@ -19,7 +19,7 @@ using(var db = new LiteDatabase("MyDatabase.db"))
 The commands here works only in console application `LiteDB.Shell.exe`:
 
 - **`help [full]`** - Display basic or full commands help
-- **`open <filename>`** - Open new database. If not exists, create a new one
+- **`open <filename|connectionString>`** - Open new database. If not exists, create a new one. Can be passed a connection string with all options (like password or timeout)
 - **`close`** - Close current database
 - **`pretty`** - Show JSON in pretty format
 - **`ed`** - Open notepad.exe with last command to edit

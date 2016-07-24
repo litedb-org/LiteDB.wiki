@@ -20,16 +20,16 @@ var schemelessCollection = db.GetCollection("customer"); // <T> is BsonDocument
 
 `BsonMapper.ToDocument()` auto converts each property of a class to a document field following these conventions:
 
-- Classes must be public with a public parameterless constructor
+- Classes must be _**public with a public parameterless constructor**_
 - Properties must be public
 - Properties can be read-only or read/write
-- The class must have an `Id` property, `<ClassName>Id` property or any property with `[BsonId]` attribute
+- The class must have an `Id` property, `<ClassName>Id` property or any property with `[BsonId]` attribute or mapped by fluent api.
 - A property can be decorated with `[BsonIgnore]` to not be mapped to a document field
 - A property can be decorated with `[BsonField]` to customize the name of the document field
 - No circular references are allowed
 - Max depth of 20 inner classes
 - Class fields are not converted to document
-- `BsonMapper` uses a global instance that caches mapping information for better performance. This instance is available at `LiteDatabase.Mapper` as well.
+- You can use `BsonMapper` global instance (`BsonMapper.Global`) or a custom instance and pass to `LiteDatabase` in constructor. Keep this instance in a single place to avoid re-creating all mapping each time you use database.
 
 In addition to basic BSON types, `BsonMapper` maps others .NET types to BSON data type:
 
@@ -48,7 +48,7 @@ In addition to basic BSON types, `BsonMapper` maps others .NET types to BSON dat
 - `Nullable<T>` are accepted. If value is `null` the BSON type is Null, otherwise the mapper will use `T?`.
 - For `IDictionary<K, T>`, `K` key must be `String` or simple type (convertible using `Convert.ToString(..)`). 
 
-#### Register a custom type (Needs updating as BsonMapper.Global is not available in LiteDB 2.0)
+#### Register a custom type
 
 You can register your own map function, using the `RegisterType<T>` instance method. To register, you need to provide both serialize and deserialize functions.
 
@@ -143,7 +143,7 @@ public class Customer
     [BsonIndex]
     public string Name { get; set; }
     
-    [BsonIndex(new IndexOptions { Unique = true, EmptyStringToNull = false, RemoveAccents = false })]
+    [BsonIndex(unique: true, removeAccents: false)]
     public string Email { get; set; }
 }
 ```
@@ -161,3 +161,20 @@ public class Customer
 To get better performance, `[BsonIndex]` checks only if the index exists, but does not check if you are changing options. To change an index option in a existing index you must run `EnsureIndex` with the new index options. This method drops the current index and creates a new one with the new options.
 
 Do not use `[BsonIndex]` attribute on your **Id** primary key property. This property already has an unique index with the default options.
+
+### Fluent Mapping
+
+In v2, LiteDB offers a complete fluent API to create custom mapping without using attributes, keeping you domain classes without external references.
+
+Fluent API use `EntityBuilder` to add custom mappings to your classes.
+
+```C#
+var mapper = BsonMapper.Global;
+
+mapper.Entity<MyEntity>()
+    .Id(x => x.MyCustomKey) // set your document ID
+    .Ignore(x => x.DoNotSerializeThis) // ignore this property (do not store)
+    .Field(x => x.CustomerName, "cust_name") // rename document field
+    .Index(x => x.Address.Number, true); // create unique index
+
+```
