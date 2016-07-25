@@ -28,14 +28,14 @@ When you open a database file, you can just use file name as connection string o
 - Filename: Database to open or create (if no exits). Required, `String`
 - Journal: If this database connection will be use journal mode (See [Journaling and Recovery](Journaling-and-Recovery)). Optional, `Boolean`, default: true
 - Timeout: Set timeout to wait a locked transaction. Optional, `Timespan`, default: 00:01:00
-- Version: Define database scheme version (See [Updating Database Version](Updating-Database-Version)). Optional, `Int`, default: 1 
+- Password: Setting a password, your datafile will be encrypted using AES cryptography. Only header page (first 4096 bytes) are not encrypted.
+- Initial Size: When datafile is new, create an empty disk with this size. Accepts common storage units (eg: "Initial Size: 10Mb").
+- Limit Size: Limit datafile to a max size. Accepts common storage units (eg: "Limit Size: 20Mb"). Must be greater than initial size (if defined).
+
 
 ```C#
 // Get MyData.db from current path
 var db = new LiteDatabase("MyData.db");
-
-// Get string connection from <connectionStrings>
-var db = new LiteDatabase("userdb");
 
 // Hard code connection string
 var db = new LiteDatabase("filename=C:\Path\mydb.db; journal=false; version=5");
@@ -57,7 +57,7 @@ var db = new LiteDatabase("filename=C:\Path\mydb.db; journal=false; version=5");
 - FileStorage FileId:
     - Pattern: same used in file system path/file.
     - Case sensitive
-- Collections: 256 collections per database
+- Collections: 3000 bytes to all collections names
 - Documents per collections: `UInt.MaxValue`
 - FileStorage Max File Length: 2Gb per file
 - Index key size: 512 bytes after BSON serialization

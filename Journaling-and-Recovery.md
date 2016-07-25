@@ -13,3 +13,5 @@ Journaling is enabled by default. You can disable on string connection to get a 
 ```C#
 var db = new LiteDatabase("filename=mydata.db; journal=false");
 ``` 
+
+In v2, LiteDB uses journal file as cache of changed pages during a long transaction. After 5000 dirty pages in memory, LiteDB made a checkpoint saving all dirty pages in current journal file. This avoids too memory consume during long transactions.

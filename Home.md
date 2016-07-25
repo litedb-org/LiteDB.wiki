@@ -12,7 +12,7 @@ Welcome to LiteDB documentation Wiki pages. Here you will find all information y
 - [Data Structure](Data-Structure)
 - [BsonDocument](BsonDocument)
 - [Object Mapping](Object-Mapping)
-- [Document cross reference](DbRef)
+- [Relationships with Document References](DbRef)
 - [Collections](Collections)
 - [FileStorage](FileStorage)
 
@@ -28,7 +28,7 @@ Welcome to LiteDB documentation Wiki pages. Here you will find all information y
 - [Journaling / Recovery](Journaling-and-Recovery)
 
 **Version 2 (soon)**
-- [Disk implementations](Disk-Implementations)
+- [Using `Stream`, file or encryption](Disk-Implementations)
 - [Portable Version](Portable-Version)
 - [Update your datafile from 1.0.x](Update-Datafile)
 - [Changes from 1.0.x](Changelog)
