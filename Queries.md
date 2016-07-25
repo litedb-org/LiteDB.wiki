@@ -33,7 +33,7 @@ var results = collection.Find(Query.StartsWith("Name", "Jo"));
 
 In all queries:
 
-- **Field** must have an index (by using `EnsureIndex` or `[BsonIndex]` attribute. See [[Indexes]]). If there is no index, LiteDB will create a new index on the fly.
+- **Field** must have an index (by using `EnsureIndex`, `[BsonIndex]` attribute or fluent mapper. See [[Indexes]]). If there is no index, LiteDB will create a new index on the fly.
 - **Field** name on left side, **Value** (or values) on right side
 - Queries are executed in `BsonDocument` class before mapping to your object. You need to use the `BsonDocument` field name and BSON types values. If you are using a custom `ResolvePropertyName` or `[BsonField]` attribute, you must use your document field name and not the property name on your type. See [Object Mapping](Object-Mapping).
 - LiteDB does not support values as expressions, like `CreationDate == DueDate`.
@@ -50,6 +50,8 @@ Collections are 4 ways to return documents:
 `Find()` supports `Skip` and `Limit` parameters. These operations are used at the index level, so it's more efficient than in LINQ to Objects.
 
 `Find()` method returns an `IEnumerable` of documents. If you want do more complex filters, value as expressions, sorting or transforms results you can use LINQ to Objects.
+
+Returning an `IEnumerable` your code still connected to datafile. Only when you finish consume all data, datafile will be disconected.
 
 ```C#
 collection.EnsureIndex(x => x.Name);
