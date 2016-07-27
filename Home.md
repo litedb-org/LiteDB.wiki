@@ -2,7 +2,7 @@
 
 Welcome to LiteDB documentation Wiki pages. Here you will find all information you need to know better LiteDB and how you can work.
 
-> For v1.x, check here: [LiteDB v1.x](LiteDB-v1)
+> This documentation is for `v2.x` version. If you are looking for `v1.x`, check here: [LiteDB v1.x](LiteDB-v1)
 
 #### Table of Content
 
@@ -27,11 +27,10 @@ Welcome to LiteDB documentation Wiki pages. Here you will find all information y
 - [Transactions / Concurrency](Transactions-and-Concurrency)
 - [Journaling / Recovery](Journaling-and-Recovery)
 
-**Version 2 (soon)**
-- [Using `Stream`, file or encryption](Disk-Implementations)
+**Version 2 changes**
 - [Portable Version](Portable-Version)
-- [Update your datafile from 1.0.x](Update-Datafile)
-- [Changes from 1.0.x](Changelog)
+- [How update your datafile from v0.9 / v1.0.x](Update-Datafile)
+- [Changes from v1.0.x](Changelog)
 
 **Shell**
 - [Using Shell](Shell)
