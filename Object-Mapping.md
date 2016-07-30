@@ -33,17 +33,17 @@ var schemelessCollection = db.GetCollection("customer"); // <T> is BsonDocument
 
 In addition to basic BSON types, `BsonMapper` maps others .NET types to BSON data type:
 
-|.NET type                 |BSON type     |
-|--------------------------|--------------|
-|`Int16`, `UInt16`, `Byte` |Int32         |
-|`UInt32` , `UInt64`       |Int64         |
-|`Single`, `Decimal`       |Double        |
-|`Char`, `Enum`            |String        |
-|`IList<T>`                |Array         |
-|`T[]`                     |Array         |
-|`NameValueCollection`     |Document      |
-|`IDictionary<K,T>`        |Document      |
-|Any other .NET type       |Document      |
+|.NET type                          |BSON type     |
+|-----------------------------------|--------------|
+|`Int16`, `UInt16`, `Byte`, `SByte` |Int32         |
+|`UInt32` , `UInt64`                |Int64         |
+|`Single`, `Decimal`                |Double        |
+|`Char`, `Enum`                     |String        |
+|`IList<T>`                         |Array         |
+|`T[]`                              |Array         |
+|`NameValueCollection`              |Document      |
+|`IDictionary<K,T>`                 |Document      |
+|Any other .NET type                |Document      |
 
 - `Nullable<T>` are accepted. If value is `null` the BSON type is Null, otherwise the mapper will use `T?`.
 - For `IDictionary<K, T>`, `K` key must be `String` or simple type (convertible using `Convert.ToString(..)`). 
