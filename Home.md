@@ -29,7 +29,7 @@ Welcome to LiteDB documentation Wiki pages. Here you will find all information y
 
 **Version 2 changes**
 - [Portable Version](Portable-Version)
-- [How update your datafile from v0.9 / v1.0.x](Update-Datafile)
+- [How update your datafile from v0.9 / v1.0.x / v2.0.0-beta(rc)](Update-Datafile)
 - [Changes from v1.0.x](Changelog)
 
 **Shell**

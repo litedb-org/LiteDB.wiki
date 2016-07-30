@@ -19,3 +19,20 @@ If you don't want this dump file, you can just run:
 ```
 LiteDB.Shell.exe my-v1-old.db --upgrade my-v2-new.db --exit
 ```
+
+### Update datafile from v2.0.0-beta/rc
+
+From beta/rc to final 2.0 version, LiteDB was updated file version. This was need to fix some problems in indexes structures. To update from this versions, download LiteDB.Shell beta/rc, export data using dump command, and then import, using v2 final release LiteDB.
+
+In shell beta/rc, use:
+```
+open beta-rc.db
+dump > mydump.dmp
+```
+
+In shell final release
+```
+open new-datafile.db
+dump < mydump.dmp
+```
+ 
