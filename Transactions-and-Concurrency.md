@@ -5,13 +5,13 @@ using(var db = new LiteDatabase("mydata.db"))
 {
     var col = db.GetCollection<Customer>("customer");
 
-    var t=db.BeginTrans();
+    using(db.BeginTrans()) {
 
-    col.Insert(new Customer { Name = "John Doe" });
-    col.Insert(new Customer { Name = "Joanna Doe" });
-    col.Insert(new Customer { Name = "Foo Bar" });
+        col.Insert(new Customer { Name = "John Doe" });
+        col.Insert(new Customer { Name = "Joanna Doe" });
+        col.Insert(new Customer { Name = "Foo Bar" });
 
-    t.Commit(); // all or none!
+    } // all or none!
 }
 ```
 
@@ -46,18 +46,18 @@ using(var db = new LiteDatabase("mydata.db"))
 {
     var col = db.GetCollection("customer");
 
-    var t1=db.BeginTrans();
-    col.Insert(new Customer { Id = 1, Name = "John" });
+    using(db.BeginTrans()) {
+        col.Insert(new Customer { Id = 1, Name = "John" });
 
-    var t2=db.BeginTrans(); // Stack +1 
-    col.Insert(new Customer { Id = 2, Name = "Joana" });
-    t2.Commit();     // Stack -1 
+        using(db.BeginTrans()) { // Stack +1 
+            col.Insert(new Customer { Id = 2, Name = "Joana" });
+        }     // Stack -1 
 
-    col.Insert(new Customer { Id = 1, Name = "Foo Bar" }); // Causes index duplicate key
+        col.Insert(new Customer { Id = 1, Name = "Foo Bar" }); // Causes index duplicate key
 
-    // An exception will be throw and a rollback will revert all data
-    // no data will be saved! 
+        // An exception will be throw and a rollback will revert all data
+        // no data will be saved! 
 
-    t1.Commit();
+    }
 }
 ```
