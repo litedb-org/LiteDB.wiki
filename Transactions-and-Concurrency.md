@@ -5,13 +5,13 @@ using(var db = new LiteDatabase("mydata.db"))
 {
     var col = db.GetCollection<Customer>("customer");
 
-    db.BeginTrans();
+    var t=db.BeginTrans();
 
     col.Insert(new Customer { Name = "John Doe" });
     col.Insert(new Customer { Name = "Joanna Doe" });
     col.Insert(new Customer { Name = "Foo Bar" });
 
-    db.Commit(); // all or none!
+    t.Commit(); // all or none!
 }
 ```
 
@@ -46,18 +46,18 @@ using(var db = new LiteDatabase("mydata.db"))
 {
     var col = db.GetCollection("customer");
 
-    db.BeginTrans();
+    var t1=db.BeginTrans();
     col.Insert(new Customer { Id = 1, Name = "John" });
 
-    db.BeginTrans(); // Stack +1 
+    var t2=db.BeginTrans(); // Stack +1 
     col.Insert(new Customer { Id = 2, Name = "Joana" });
-    db.Commit();     // Stack -1 
+    t2.Commit();     // Stack -1 
 
     col.Insert(new Customer { Id = 1, Name = "Foo Bar" }); // Causes index duplicate key
 
     // An exception will be throw and a rollback will revert all data
     // no data will be saved! 
 
-    db.Commit();
+    t1.Commit();
 }
 ```
