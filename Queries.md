@@ -29,6 +29,9 @@ var results = collection.Find(Query.And(
 ));
 
 var results = collection.Find(Query.StartsWith("Name", "Jo"));
+
+// find top 100 oldest persons aged between 20 and 30
+var results = collection.Find(Query.And(Query.All(Query.Descending), Query.Between("Age", 20, 30)), limit:100);
 ```
 
 In all queries:
