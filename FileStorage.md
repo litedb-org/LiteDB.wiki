@@ -54,7 +54,7 @@ The `FileStorage` collection contains simple methods like:
 db.FileStorage.Upload("$/photos/2014/picture-01.jpg", @"C:\Temp\picture-01.jpg");
 
 // Upload a file from a Stream
-db.FileStorage.Upload("$/photos/2014/picture-01.jpg", strem);
+db.FileStorage.Upload("$/photos/2014/picture-01.jpg", stream);
 
 // Find file reference only - returns null if not found
 LiteFileInfo file = db.FileStoage.FindById("$/photos/2014/picture-01.jpg");
