@@ -42,7 +42,7 @@ Example: `$/photos/2014/picture-01.jpg`
 
 The `FileStorage` collection contains simple methods like:
 
-- **`Upload`**: Send file or stream to database. Can be used with file or `Stream`. If file already exits, file content is overwritten.
+- **`Upload`**: Send file or stream to database. Can be used with file or `Stream`. If file already exists, file content is overwritten.
 - **`Download`**: Get your file from database and copy to `Stream` parameter
 - **`Delete`**: Delete a file reference and all data chunks
 - **`Find`**: Find one or many files in `_files` collection. Returns `LiteFileInfo` class, that can be download data after.
