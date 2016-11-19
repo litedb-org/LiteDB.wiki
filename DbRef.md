@@ -1,4 +1,4 @@
-LiteDB is a document database, so there is no JOIN between collections. You can use embedded documents (sub-documents) or create a reference between collections. To create this reference you must use `DbRef` method from fluent api mapper (there is no attribute for that).
+LiteDB is a document database, so there is no JOIN between collections. You can use embedded documents (sub-documents) or create a reference between collections. To create this reference you ca use `[BsonRef]` attribute or use `DbRef` method from fluent API mapper.
 
 ### Mapping a reference on database initialization
 
@@ -22,11 +22,23 @@ If you didn't do any mapping, when you save an `Order`, `Customer` are saved as 
 Order => { _id: 123, Customer: { CustomerId: 99, Name: "John Doe" } }
 ```
 
-If you want store only customer reference in `Order`, use:
+If you want store only customer reference in `Order`, you can decorate your class:
+
+```C#
+public class Order
+{
+    public int OrderId { get; set; }
+
+    [BsonRef("customers")] // where "customers" are Customer collection name
+    public Customer Customer { get; set; }
+}
+```
+
+Or use fluent API:
 
 ```C#
 BsonMapper.Global.Entity<Order>()
-    .DbRef(x => x.Customer, "customers");
+    .DbRef(x => x.Customer, "customers"); // where "customers" are Customer collection name
 ```
 
 Now, when you store `Order` you are storing only link reference.
