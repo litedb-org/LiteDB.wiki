@@ -5,12 +5,13 @@ using(var db = new LiteDatabase("mydata.db"))
 {
     var col = db.GetCollection<Customer>("customer");
 
-    using(db.BeginTrans()) {
-
+    using(var trans = db.BeginTrans())
+    {
         col.Insert(new Customer { Name = "John Doe" });
         col.Insert(new Customer { Name = "Joanna Doe" });
         col.Insert(new Customer { Name = "Foo Bar" });
 
+        trans.Commit();
     } // all or none!
 }
 ```
@@ -23,15 +24,7 @@ Transaction are required to LiteDB works. If omitted in write operations, like `
 
 ### Concurrency
 
-LiteDB supports multiple connections on same data file. To use this, you must use multiple instances of `LiteDatabase`. **Do not reuse same instance across mulitple threads/processes**. `LiteDatabase` implements `IDisposable`, so you always need use and `using` statement or call `Dispose` method to guarantee that data file will be closed.
-
-Concurrency is guaranteed by locking your data file using `FileStream.Lock()` method. LiteDB implement 3 modes of locking:
-
-- `UNLOCKED` - No locks on data file - any client can read or write data.
-- `SHARED` - When the first client calls `BeginTrans()` data file locks to shared mode. In shared mode, any other can read but can't open new transactions. `BeginTrans()` for others will be hold until first transaction finish. 
-- `EXCLUSIVE` - When `Commit()` all called, LiteDB start writing pages on disk. While this writing operation, data file are in exclusive lock. In exclusive lock, no others can even read data from disk. When finish write on disk, data file backs to unlocked state.
-
-In `StringConnection` you can define timeout for this hold locking. Default is 1 minute.
+LiteDB v3 supports thread-safe, so you can share you database instance object with all threads are you using. It's best usage of LiteDB because all cached pages are mantained by this single instance. When you call `Dispose`, datafile is closed and all memory cache are clear. LiteDB v3 support only a single file connection - no more file concurrency.
 
 ### Nested transactions
 
@@ -46,18 +39,22 @@ using(var db = new LiteDatabase("mydata.db"))
 {
     var col = db.GetCollection("customer");
 
-    using(db.BeginTrans()) {
+    using(var trans1 = db.BeginTrans())
+    {
         col.Insert(new Customer { Id = 1, Name = "John" });
 
-        using(db.BeginTrans()) { // Stack +1 
+        using(var trans2 = db.BeginTrans()) // Stack +1
+        {
             col.Insert(new Customer { Id = 2, Name = "Joana" });
-        }     // Stack -1 
+
+            trans2.Commit(); // Stack -1
+        }
 
         col.Insert(new Customer { Id = 1, Name = "Foo Bar" }); // Causes index duplicate key
 
         // An exception will be throw and a rollback will revert all data
         // no data will be saved! 
-
+        trans2.Commit();
     }
 }
 ```
