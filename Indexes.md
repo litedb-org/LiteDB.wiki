@@ -1,4 +1,4 @@
-LiteDB improves search performance by using indices on document fields. Each index stores the value of a specific field ordered by the value (and type) of the field. Without an index, LiteDB must execute a query using a full document scan. Full document scans are inefficient because LiteDB must deserialize all documents to test each one by one.
+LiteDB improves search performance by using indexes on document fields. Each index stores the value of a specific field ordered by the value (and type) of the field. Without an index, LiteDB must execute a query using a full document scan. Full document scans are inefficient because LiteDB must deserialize all documents to test each one by one.
 
 ### Index Implementation
 
@@ -23,25 +23,13 @@ Documents are schema-less, even if they are in the same collection. So, you can 
 
 - Numbers (Int32, Int64 or Double) have the same order. If you mix these number types in the same document field, LiteDB will convert them to Double when comparing.
 
-### IndexOptions
-
-LiteDB has some options that you can use when you are creating a new index. These options can't be modified after the index is created. If an index needs to be altered, LiteDB drops the current index and creates a new one.
-
-- **`Unique`** - Defines an index that has only unique values.
-- **`IgnoreCase`** - Convert field value to lower case. (String only)
-- **`RemoveAccents`** - Remove all accents on field value (áéíóú => aeiou) (String only)
-- **`TrimWhitespace`** - Apply String.Trim() on field value. (String only)
-- **`EmptyStringToNull`** - If field value are empty convert to `BsonValue.Null`. (String only)
-
-Note: a change to an index value **does not** effect the indexed document's field value. These rules are applied only to the value stored in the index.
-
 ### EnsureIndex()
 
-Indices are created via `LiteCollection.EnsureIndex`. This instance method ensures an index: create the index if it does not exist, re-creates if the index options are different from the existing index, or does nothing if the index is unchanged.
+Indexes are created via `EnsureIndex`. This instance method ensures an index: create the index if it does not exist, re-creates if the index options are different from the existing index, or does nothing if the index is unchanged.
 
-Another way to ensure the creation of an index is to use the `[BsonIndex]` class attribute. This attribute will be read and will run `EnsureIndex` the first time you query. For performance reasons, this method checks only if the index exists and no index options have changed. 
+Another way to ensure the creation of an index is to use the `[BsonIndex]` class attribute. This attribute will be read and will run `EnsureIndex` the first time you query.
 
-Indices are identified by document field name. LiteDB only supports 1 field per index, but this field can be any BSON type, even an embedded document.
+Indexes are identified by document field name. LiteDB only supports 1 field per index, but this field can be any BSON type, even an embedded document.
 
 ```JS
 {
@@ -60,6 +48,26 @@ Indices are identified by document field name. LiteDB only supports 1 field per 
 - Indices are executed as `BsonDocument` fields. If you are using a custom `ResolvePropertyName` or `[BsonField]` attribute, you must use your document field name and not the property name. See [Object Mapping](Object-Mapping).
 - You can use a lambda expression to define an index field in a strongly typed collection: `EnsureIndex(x => x.Name)`
 - You can define your index in fluent mapping api. See [Object Mapping](Object-Mapping)
+
+### MultiKey Index
+
+When you create an index in a array type field, all values are included on index keys and you can search for any value.
+
+```C#
+public class Customer
+{
+    public int Id { get; set; }
+    public string Name { get; set; }
+    public string[] Phones { get; set; }
+}
+
+var cusomters = db.GetCollection<Customer>("customers");
+
+customers.Insert(new Customer { Name = "John", Phones = new string[] { "1", "2", "5" });
+customers.Insert(new Customer { Name = "Doe", Phones = new string[] { "1", "8" });
+
+var result = customers.Query(x => x.Phones.Contains("1")); // returns both documents
+```
 
 ### Limitations
 
