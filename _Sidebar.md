@@ -18,6 +18,7 @@
 
 **Database**
 - [How LiteDB Works](How-LiteDB-Works)
+- [Connection String](Connection-String)
 - [Transactions / Concurrency](Transactions-and-Concurrency)
 - [Journaling / Recovery](Journaling-and-Recovery)
 
