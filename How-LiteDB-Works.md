@@ -21,17 +21,6 @@ To create near data related, each collection contains an data free list. So, in 
 
 You can use `dump` command on shell to see all pages and basic information of each page. I used this to debug linked lists.
 
-### Connection String
-
-When you open a database file, you can just use file name as connection string or use more connection parameters like:
-
-- Filename: Database to open or create (if no exits). Required, `String`
-- Journal: If this database connection will be use journal mode (See [Journaling and Recovery](Journaling-and-Recovery)). Optional, `Boolean`, default: true
-- Timeout: Set timeout to wait a locked transaction. Optional, `Timespan`, default: 00:01:00
-- Password: Setting a password, your datafile will be encrypted using AES cryptography. Only header page (first 4096 bytes) are not encrypted.
-- Initial Size: When datafile is new, create an empty disk with this size. Accepts common storage units (eg: "Initial Size: 10Mb").
-- Limit Size: Limit datafile to a max size. Accepts common storage units (eg: "Limit Size: 20Mb"). Must be greater than initial size (if defined).
-
 
 ```C#
 // Get MyData.db from current path
