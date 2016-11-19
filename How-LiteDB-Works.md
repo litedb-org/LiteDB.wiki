@@ -19,17 +19,6 @@ Free list are a double linked list, sorted by available space. When database nee
 
 To create near data related, each collection contains an data free list. So, in a data page, all data blocks are of same collection. The same occurs in indexes. Each index (on each collection) contains your own free list. This solution consume more disk space but are much faster to read/write operations because data are related and near one with other. If you get all documents in a collection, database needs read less pages on disk.
 
-You can use `dump` command on shell to see all pages and basic information of each page. I used this to debug linked lists.
-
-
-```C#
-// Get MyData.db from current path
-var db = new LiteDatabase("MyData.db");
-
-// Hard code connection string
-var db = new LiteDatabase("filename=C:\Path\mydb.db; journal=false; version=5");
-```
-
 ### Limits
 
 - Collection Name:
