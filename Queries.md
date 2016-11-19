@@ -16,25 +16,32 @@ In LiteDB, queries must have an index on the search field to find documents. If 
 - **`Query.Not`** - Find documents that are NOT equals (!=) to value.
 - **`Query.StartsWith`** - Find documents that strings starts with value. Valid only for string data type.
 - **`Query.Contains`** - Find documents that strings contains value. Valid only for string data type. This query do index search, only index scan (slow for many documents).
+- **`Query.Where`** - Find documents based in a `Func<BsonValue, bool>` predicate, where `BsonValue` are each key in index. It's a full index scan based query.
 - **`Query.And`** - Apply intersection between two queries results. 
 - **`Query.Or`** - Apply union between two queries results. 
 
 ```C#
-var results = collection.Find(Query.EQ("Name", "John Doe"));
+var results = col.Find(Query.EQ("Name", "John Doe"));
 
-var results = collection.Find(Query.GTE("Age", 25));
+var results = col.Find(Query.GTE("Age", 25));
 
-var results = collection.Find(Query.And(
+var results = col.Find(Query.And(
     Query.EQ("FirstName", "John"), Query.EQ("LastName", "Doe")
 ));
 
-var results = collection.Find(Query.StartsWith("Name", "Jo"));
+var results = col.Find(Query.StartsWith("Name", "Jo"));
+
+// Query using multikey index (where products are an array of embedded documents)
+var results = col.Find(Query.GT("Products.Price", 100))
+
+// Execute Func in each key in Name index
+var results = col.Find(Query.Where("Name", name => name.AsString.Length > 20));
 
 // get last added 100 objects of the collection
-var results = collection.Find(Query.All(Query.Descending)), limit:100);
+var results = collection.Find(Query.All(Query.Descending)), limit: 100);
 
 // find top 100 oldest persons aged between 20 and 30
-var results = collection.Find(Query.And(Query.All("Age", Query.Descending), Query.Between("Age", 20, 30)), limit:100);
+var results = col.Find(Query.And(Query.All("Age", Query.Descending), Query.Between("Age", 20, 30)), limit: 100);
 ```
 
 In all queries:
@@ -60,9 +67,9 @@ Collections are 4 ways to return documents:
 Returning an `IEnumerable` your code still connected to datafile. Only when you finish consume all data, datafile will be disconected.
 
 ```C#
-collection.EnsureIndex(x => x.Name);
+col.EnsureIndex(x => x.Name);
 
-var result = collection
+var result = col
     .Find(Query.EQ("Name", "John Doe")) // This filter is executed in LiteDB using index
     .Where(x => x.CreationDate >= x.DueDate.AddDays(-5)) // This filter is executed by LINQ to Object
     .OrderBy(x => x.Age)
@@ -75,7 +82,7 @@ var result = collection
 
 ### Count() and Exists()
 
-These two methods are useful because you can count documents (or check if a document exists) without deserializing the document. These methods use `In`
+These two methods are useful because you can count documents (or check if a document exists) without deserializing the document.
 
 ```C#
 // This way is more efficient
@@ -103,15 +110,23 @@ This `Max` operation are used on `AutoId` for `Int32` types. It's fast to get th
 Some LiteDB methods support predicates to allow you to easily query strongly typed documents.  If you are working with `BsonDocument`, you need to use classic `Query` class methods. 
 
 ```C#
-var collection = db.GetCollection<Customer>("customer");
+col.Find(x => x.Name == "John Doe")
+// Query.EQ("Name", "John Doe")
 
-var results = collection.Find(x => x.Name == "John Doe");
+col.Find(x => x.Age > 30)
+// Query.GT("Age", 30)
 
-var results = collection.Find(x => x.Age > 30);
+col.Find(x => x.Name.StartsWith("John") && x.Age > 30)
+// Query.And(Query.StartsWith("Name", "John"), Query.GT("Age", 30))
 
-var results = collection.Find(x => x.Name.StartsWith("John") && x.Age > 30);
+// where PhoneNumbers is string[]
+col.Find(x => x.PhoneNumbers.Contains("555-1234"))
+// Query.EQ("PhoneNumbers", "555-1234")
+
+col.Find(x => !(x.Age > 30))
+// Query.Not(Query.GT("Age", 30))
 ```
 
-- LINQ implementations are: `==, !=, >, >=, <, <=, StartsWith, Contains, Equals, &&, ||`
+- LINQ implementations are: `==, !=, >, >=, <, <=, StartsWith, Contains (string and IEnumerable), Equals, &&, ||, ! (not)`
 - Property name support inner document field: `x => x.Name.Last == "Doe"`
 - Behind the scene, LINQ expressions are converted to `Query` implementations using `QueryVisitor` class.
