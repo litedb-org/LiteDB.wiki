@@ -1,16 +1,4 @@
-LiteDB project has a simple console application that can be used to work with your databases with an application. It's very useful to see, update and test your data. Shell application support all database commands in a similar MongoDB shell syntax.
-
-Shell commands are available in a console application and `LiteDatabase`:
-
-```C#
-using(var db = new LiteDatabase("MyDatabase.db"))
-{
-    db.Run("db.customer.insert { _id:1, Name: \"John Doe\" }");
-
-    var col = db.GetCollection("customer");
-    var john = col.FindById(1);
-}
-```
+LiteDB project has a simple console application (LiteDB.Shell.exe) that can be used to work with your databases. It's very useful to see, update and test your data. Shell tool use a disconnected instance of `LiteEngine`, so each command connect (in read only if you are only quering) and execute your command and disconnect.
 
 ### Reference
 
@@ -108,10 +96,3 @@ Syntax: `fs.<command>`
 - **`find [fileId]`** - List all files inside database or starting with fileId parameter
     - `fs.find`
     - `fs.find $/photos/`
-
-#### Database commands
-
-- **`begin`** - Begin a new transaction
-- **`commit`** - Commit current transaction
-- **`rollback`** - Rollback current transaction
-- **`db.info`** - Show information about database file
