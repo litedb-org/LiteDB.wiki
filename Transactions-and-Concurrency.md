@@ -54,7 +54,7 @@ using(var db = new LiteDatabase("mydata.db"))
 
         // An exception will be throw and a rollback will revert all data
         // no data will be saved! 
-        trans2.Commit();
+        trans1.Commit();
     }
 }
 ```
