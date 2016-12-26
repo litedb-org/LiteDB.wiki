@@ -24,7 +24,7 @@ Transaction are required to LiteDB works. If omitted in write operations, like `
 
 ### Concurrency
 
-LiteDB v3 supports thread-safe, so you can share you database instance object with all threads are you using. It's best usage of LiteDB because all cached pages are mantained by this single instance. When you call `Dispose`, datafile is closed and all memory cache are clear. LiteDB v3 support only a single file connection - no more file concurrency.
+LiteDB v3 supports thread-safe, so you can share you database instance object with all threads are you using. It's best usage of LiteDB because all cached pages are maintained by this single instance. When you call `Dispose`, datafile is closed and all memory cache are clear. LiteDB v3 support only a single file connection - no more file concurrency.
 
 ### Nested transactions
 
