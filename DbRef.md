@@ -54,7 +54,7 @@ When you query a document with a cross collection reference, you can auto load r
 ```C#
 var orders = db.GetCollection<Order>("orders");
 
-var order1 = db
+var order1 = orders
     .Include(x => x.Customer)
     .FindById(1);
 ```
