@@ -7,7 +7,7 @@ LiteDB is a single file database. But databases has many different types of info
 - **Index Page**: Used to hold index nodes. LiteDB implement skip list indexes, so each node has one key and levels link pointers to others index nodes.
 - **Data Page**: Data page contains data blocks. Each data block represent an document serialized in BSON format. If a document is bigger than one page, data block use a link pointer to an extended page.
 - **Extend Page**: Big documents that need more than one page, are serialized in multiples extended pages. Extended pages are double linked to create a single data segment that to store documents. Each extend page contains only one document or a chunk of a document.
-- **Empty Page**: When a page is excluded becomes a empty page. Empty pages will be use on next page request (for any king of page).
+- **Empty Page**: When a page is excluded becomes a empty page. Empty pages will be use on next page request (for any kind of page).
 
 Each page has a own header and content. Header is used to manage common data structure like PageID, PageType, Free Space. Content are implement different on each page type.
 
