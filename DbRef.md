@@ -16,7 +16,7 @@ public class Order
 }
 ```
 
-If you didn't do any mapping, when you save an `Order`, `Customer` are saved as an embedded document (with no link to any other collection). If you change customer name in `Customer` colleciton this change will not affect `Order`.
+If you didn't do any mapping, when you save an `Order`, `Customer` are saved as an embedded document (with no link to any other collection). If you change customer name in `Customer` collection this change will not affect `Order`.
 
 ```JS
 Order => { _id: 123, Customer: { CustomerId: 99, Name: "John Doe" } }
@@ -77,7 +77,7 @@ public class Order
 }
 
 BsonMapper.Global.Entity<Order>()
-    .DbRef(x => x.Products);
+    .DbRef(x => x.Products, "products");
 ```
 
 LiteDB will respect if you `Products` field are null or empty list when restore from datafile. If you do not use `Include` in query, classes are loaded with only `ID` setted (all other properties will stay with default/null value).
