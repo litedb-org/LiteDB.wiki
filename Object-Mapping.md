@@ -37,7 +37,7 @@ In addition to basic BSON types, `BsonMapper` maps others .NET types to BSON dat
 |-----------------------------------|--------------|
 |`Int16`, `UInt16`, `Byte`, `SByte` |Int32         |
 |`UInt32` , `UInt64`                |Int64         |
-|`Single`, `Decimal`                |Double        |
+|`Single`                           |Double        |
 |`Char`, `Enum`                     |String        |
 |`IList<T>`                         |Array         |
 |`T[]`                              |Array         |
@@ -72,7 +72,7 @@ BsonMapper.Global.RegisterType<Uri>
 |-----------------------|--------|-----------------------------------------------------------|
 |`SerializeNullValues`  |false   |Serialize field if value is `null`                         |
 |`TrimWhitespace`       |true    |Trim strings properties before mapping to document         |
-|`EmptyStringToNull`    |true    |Empty strings convert to `null`                             |
+|`EmptyStringToNull`    |true    |Empty strings convert to `null`                            |
 |`ResolvePropertyName`  |(s) => s|A function to map property name to document field name     |
 
 `BsonMapper` offers 2 predefined functions to resolve property name: `UseCamelCase()` and `UseLowerCaseDelimiter('_')`.
@@ -133,7 +133,7 @@ public class Calendar
 
 ### Index definition
     
-`BsonMapper` supports index definition directly on a property using the `[BsonIndex]` attribute. You can define index options like `Unique` or `IgnoreCase`. This allows you to avoid always needing to call `col.EnsureIndex("field")` before running a query.
+`BsonMapper` supports index definition directly on a property using the `[BsonIndex]` attribute. You can define your index as unique (default is non-unique). LiteDB also support auto-create index when you run a query without an index.
 
 ```C#
 public class Customer
@@ -143,28 +143,16 @@ public class Customer
     [BsonIndex]
     public string Name { get; set; }
     
-    [BsonIndex(unique: true, removeAccents: false)]
+    [BsonIndex(true)]
     public string Email { get; set; }
 }
 ```
-
-`IndexOptions` class settings:
-
-|Name                 |Default|Description                                       |
-|---------------------|-------|--------------------------------------------------|
-|`Unique`             |false  |Do not allow duplicates values in index           |
-|`IgnoreCase`         |true   |Store string on index in lowercase                |
-|`RemoveAccents`      |true   |Store string on index removing accents            |
-|`TrimWhitespace`     |true   |Store string on index removing trimming spaces    |
-|`EmptyStringToNull`  |true   |If string is empty, convert to `Null`             |
-
-To get better performance, `[BsonIndex]` checks only if the index exists, but does not check if you are changing options. To change an index option in a existing index you must run `EnsureIndex` with the new index options. This method drops the current index and creates a new one with the new options.
 
 Do not use `[BsonIndex]` attribute on your **Id** primary key property. This property already has an unique index with the default options.
 
 ### Fluent Mapping
 
-In v2, LiteDB offers a complete fluent API to create custom mapping without using attributes, keeping you domain classes without external references.
+LiteDB offers a complete fluent API to create custom mapping without using attributes, keeping you domain classes without external references.
 
 Fluent API use `EntityBuilder` to add custom mappings to your classes.
 
