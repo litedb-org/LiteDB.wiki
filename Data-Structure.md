@@ -33,6 +33,7 @@ LiteDB uses only a subset of [BSON data types](http://bsonspec.org/spec.html). S
 |Int32     |`System.Int32`                                              |
 |Int64     |`System.Int64`                                              |
 |Double    |`System.Double`                                             |
+|Decimal   |`System.Decimal`                                            |
 |String    |`System.String`                                             |
 |Document  |`System.Collection.Generic.Dictionary<string, BsonValue>`   |
 |Array     |`System.Collection.Generic.List<BsonValue>`                 |
@@ -54,6 +55,7 @@ To serialize a document to JSON, LiteDB uses an extended version of JSON so as n
 |Guid          |`{ "$guid": "ebe8f677-9f27-4303-8699-5081651beb11" }` |                                   |
 |Binary        |`{ "$binary": "VHlwZSgaFc3sdcGFzUpcmUuLi4=" }`        |Byte array in base64 string format |
 |Int64         |`{ "$numberLong": "12200000" }`                       |                                   |
+|Decimal       |`{ "$numberDecimal": "122.9991" }`                    |                                   |
 |MinValue      |`{ "$minValue": "1" }`                                |                                   |
 |MaxValue      |`{ "$maxValue": "1" }`                                |                                   |
 
