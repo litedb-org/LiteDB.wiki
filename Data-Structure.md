@@ -92,7 +92,7 @@ var id = ObjectId.NewObjectId();
 var date = id.CreationTime;
 
 // ObjectId is represented in hex value
-Debug.Print(id);
+Debug.WriteLine(id);
 "507h096e210a18719ea877a2"
 
 // Create an instance based on hex representation
