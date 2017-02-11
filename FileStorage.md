@@ -66,7 +66,7 @@ file.SaveAs(@"C:\Temp\new-picture.jpg");
 file.CopyTo(Response.OutputStream);
 
 // Find all files references in a "directory"
-var files = db.FileStoage.Find("$/photos/2014/");
+var files = db.FileStorage.Find("$/photos/2014/");
 ```
 
 `FileStorage` does not support transactions to avoid putting all of the file in memory before storing it on disk. Transactions *are* used per chunk. Each uploaded chunk is committed in a single transaction.
