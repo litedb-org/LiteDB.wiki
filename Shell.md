@@ -16,6 +16,8 @@ The commands here works only in console application `LiteDB.Shell.exe`:
 - **`timer`** - Show a timer on command prompt
 - **`--`** - Comments (ignore rest of line)
 - **`/<command>/`** - Supports multiline command
+- **`upgrade /<filename|connectionString>/`** - Upgrade datafile from LiteDB v2
+- **`version`** - Show LiteDB assembly version
 - **`quit`** - Exit shell application
 
 #### Collections commands
@@ -96,3 +98,11 @@ Syntax: `fs.<command>`
 - **`find [fileId]`** - List all files inside database or starting with fileId parameter
     - `fs.find`
     - `fs.find $/photos/`
+
+#### Database utils
+
+Syntax: `db.<command>`
+
+- **`userversion [N]`** - Get/Set user database file version
+
+- **`shrink [password]`** - Reduce database removing empty pages and change password (optional). If password was not provide, new datafile will be not encrypted.
