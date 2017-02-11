@@ -22,10 +22,10 @@
 - [Transactions / Concurrency](Transactions-and-Concurrency)
 - [Journaling / Recovery](Journaling-and-Recovery)
 
-**Version 2 changes**
+**Version 3 changes**
 - [Portable Version](Portable-Version)
 - [How update your datafile](Update-Datafile)
-- [Changes from v1.0.x](Changelog)
+- [Changes from v1.0.x / v2.0.x](Changelog)
 
 **Shell**
 - [Using Shell](Shell)
