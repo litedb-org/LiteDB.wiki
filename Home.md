@@ -26,6 +26,7 @@ Welcome to LiteDB documentation Wiki pages. Here you will find all information y
 - [How LiteDB Works](How-LiteDB-Works)
 - [Transactions / Concurrency](Transactions-and-Concurrency)
 - [Journaling / Recovery](Journaling-and-Recovery)
+- [Repository Pattern](LiteRepository)
 
 **Version 2 changes**
 - [Portable Version](Portable-Version)
