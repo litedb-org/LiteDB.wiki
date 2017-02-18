@@ -21,6 +21,7 @@
 - [Connection String](Connection-String)
 - [Transactions / Concurrency](Transactions-and-Concurrency)
 - [Journaling / Recovery](Journaling-and-Recovery)
+- [Repository Pattern](LiteRepository)
 
 **Version 3 changes**
 - [Portable Version](Portable-Version)
