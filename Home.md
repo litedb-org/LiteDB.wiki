@@ -24,14 +24,15 @@ Welcome to LiteDB documentation Wiki pages. Here you will find all information y
 
 **Database**
 - [How LiteDB Works](How-LiteDB-Works)
+- [Connection String](Connection-String)
 - [Transactions / Concurrency](Transactions-and-Concurrency)
 - [Journaling / Recovery](Journaling-and-Recovery)
 - [Repository Pattern](LiteRepository)
 
-**Version 2 changes**
+**Version 3 changes**
 - [Portable Version](Portable-Version)
-- [How update your datafile from v0.9 / v1.0.x / v2.0.0-beta(rc)](Update-Datafile)
-- [Changes from v1.0.x](Changelog)
+- [How update your datafile](Update-Datafile)
+- [Changes from v1.0.x / v2.0.x](Changelog)
 
 **Shell**
 - [Using Shell](Shell)
