@@ -12,7 +12,7 @@ LiteDatabase can be initialize using a string connection, with `key1=value1; key
 - **`Limit Size`** (string|long): Max limit of datafile - support KB, MB, GB (default: null)
 - **`Upgrade`** (bool): If true, try upgrade datafile from old version (v2) (default: null)
 - **`Log`** (byte): Debug messages from database - use `LiteDatabase.Log` (default: Logger.NONE)
-
+- **`Async`** (bool): Support "sync over async" file stream creation to use in UWP access any disk folder (only for NetStandard, default: false)
 
 
 
