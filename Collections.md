@@ -47,7 +47,7 @@ using(var db = new LiteDatabase("mydb.db"))
 ```
 # LiteDatabase API Instance Methods
 
-- **`GetCollection<T>`** - This method returns a new instance of `LiteCollection`. If `<T>` if omitted, `<T>` is `BsonDocument`. This is the only way to get a collection instance.
+- **`GetCollection<T>`** - This method returns a new instance of `LiteCollection`. If `<T>` is omitted, `<T>` is `BsonDocument`. This is the only way to get a collection instance.
 - **`RenameCollection`** - Rename a collection name only - do not change any document
 - **`CollectionExists`** - Check if a collection already exits in database
 - **`GetCollectionNames`** - Get all collections names in database
