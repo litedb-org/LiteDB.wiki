@@ -61,7 +61,7 @@ public class Customer
     public string[] Phones { get; set; }
 }
 
-var cusomters = db.GetCollection<Customer>("customers");
+var customers = db.GetCollection<Customer>("customers");
 
 customers.Insert(new Customer { Name = "John", Phones = new string[] { "1", "2", "5" });
 customers.Insert(new Customer { Name = "Doe", Phones = new string[] { "1", "8" });
