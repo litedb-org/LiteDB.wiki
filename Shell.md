@@ -56,7 +56,7 @@ Syntax: `db.<collection>.<command>`
 
 - **`count <filter>`** - Count documents with defined filter. See `<filter>` syntax below
     - `db.customer.count Name = "John Doe"`
-    - `db.customer.count Age between [20, 40]
+    - `db.customer.count Age between [20, 40]`
 
 - **`min <field>`** - Get lowest value in field index
     - `db.customer.min _id`
