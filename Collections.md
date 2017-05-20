@@ -4,7 +4,7 @@ Documents are stored and organized in collections. `LiteCollection` is a generic
 - Collection names are **case insensitive**
 - Collection names starting with `_` are reserved for internal use
 
-Collections names are limited in 3000 bytes on total. Use short names if you will have too much collections. Using about 10 bytes per each collection name, you can have ~300 collection in a single database.
+The total size of all the collections names in a database is limited to 3000 bytes. If you plan to have many collections in your database, make sure to use short names for your collections. For example, if collection names are about 10 bytes in length, you can have ~300 collection in the database.
 
 Collections are auto created on first `Insert` or `EnsureIndex` operation. Running a query, delete or update on a document in a non existing collection does not create one.
 
