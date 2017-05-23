@@ -44,6 +44,10 @@ LiteDB uses only a subset of [BSON data types](http://bsonspec.org/spec.html). S
 |DateTime  |`System.DateTime`                                           |
 |MaxValue  |-                                                           |
 
+### DateTime Attention
+Because of BSON spec `DateTime` store with **ms** precision **without** `DateTimeKind`.<br>
+All `DateTime` values converts to UTC before store and converts back to local on retrieve.
+
 ### JSON Extended
 
 To serialize a document to JSON, LiteDB uses an extended version of JSON so as not to lose any BSON type information that does not exist in JSON. Extended data type is represented as an embedded document, using an initial `$` key and value as string.
