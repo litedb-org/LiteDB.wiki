@@ -25,4 +25,5 @@ _App.config_
     </connectionStrings>
 
 _C#_
+
     System.Configuration.ConfigurationManager.ConnectionStrings["LiteDB"].ConnectionString)
