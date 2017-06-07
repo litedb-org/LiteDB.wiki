@@ -19,11 +19,13 @@ LiteDatabase can be initialize using a string connection, with `key1=value1; key
 ### Example
 
 _App.config_
-
+```XML
     <connectionStrings>
         <add name="LiteDB" connectionString="Filename=C:\database.db" />
     </connectionStrings>
+```
 
 _C#_
-
-    System.Configuration.ConfigurationManager.ConnectionStrings["LiteDB"].ConnectionString)
+```C#
+    System.Configuration.ConfigurationManager.ConnectionStrings["LiteDB"].ConnectionString
+```
