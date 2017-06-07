@@ -41,6 +41,8 @@ BsonMapper.Global.Entity<Order>()
     .DbRef(x => x.Customer, "customers"); // where "customers" are Customer collection name
 ```
 
+**Note:** `Customer` needs to have a `[BsonId]` defined.
+
 Now, when you store `Order` you are storing only link reference.
 
 ```JS
