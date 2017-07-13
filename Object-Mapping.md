@@ -61,7 +61,7 @@ BsonMapper.Global.RegisterType<Uri>
 ```
 
 - `serialize` functions pass a `<T>` object instance as the input parameter and expect return a `BsonValue`
-- `deserialize` function pass a `BsonValue` object as the input parameter and except return a `<T>` value
+- `deserialize` function pass a `BsonValue` object as the input parameter and expect return a `<T>` value
 - `RegisterType` supports complex objects via `BsonDocument` or `BsonArray` 
 
 #### Mapping options
