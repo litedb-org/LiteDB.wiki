@@ -23,11 +23,11 @@ To create near data related, each collection contains an data free list. So, in 
 
 - Collection Name:
     - Pattern: `A-Z`, `_-`, `0-9`
-    - Maxlength of 30 chars
+    - Maxlength of 60 chars
     - Case insensitive
 - Index Name: 
     - Pattern: `A-Z`, `_-`, `0-9` (`.` for nested document)
-    - Maxlength of 30 chars
+    - Maxlength of 60 chars
     - Case sensitive
 - BsonDocument Key Name: 
     - `A-Z`, `_-`, `0-9`
@@ -39,9 +39,9 @@ To create near data related, each collection contains an data free list. So, in 
 - Documents per collections: `UInt.MaxValue`
 - FileStorage Max File Length: 2Gb per file
 - Index key size: 512 bytes after BSON serialization
-- BSON document size: 1.044.224 bytes (~1Mb = 256 pages)
+- BSON document size: no limit (but highly recommended to keep as little as possible, under 200kb)
 - Nested Depth for BSON Documents: 20 
 - Page Size: 4096 bytes
 - DataPage Reserved Bytes: 2039 bytes (like PCT FREE)
 - IndexPage Reserved Bytes: 100 bytes (like PCT FREE)
-- Database Max Length: In theory, `UInt.MaxValue` * PageSize (4096) = ~ Too big!
+- Database Max Length: In theory, `UInt.MaxValue` * PageSize (4096) = 16TB ~ Too big!
