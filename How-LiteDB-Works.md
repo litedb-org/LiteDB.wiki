@@ -35,7 +35,7 @@ To create near data related, each collection contains an data free list. So, in 
 - FileStorage FileId:
     - Pattern: same used in file system path/file.
     - Case sensitive
-- Collections: 3000 bytes to all collections names
+- Collections: 3000 bytes to all collections names (each collection has 8 bytes of overhead)
 - Documents per collections: `UInt.MaxValue`
 - FileStorage Max File Length: 2Gb per file
 - Index key size: 512 bytes after BSON serialization
