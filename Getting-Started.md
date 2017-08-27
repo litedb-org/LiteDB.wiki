@@ -49,8 +49,8 @@ using(var db = new LiteDatabase(@"C:\Temp\MyData.db"))
     // Let's create an index in phone numbers (using expression). It's a multikey index
     col.EnsureIndex(x => x.Phones, false, "$.Phones[*]"); 
 
-    // and now we can query phones using Query object helper:
-    var r = col.FindOne(Query.EQ("Phones", "8888-5555"));
+    // and now we can query phones
+    var r = col.FindOne(x => x.Phones.Contains("8888-5555"));
 }
 ```
 
