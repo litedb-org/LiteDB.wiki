@@ -83,3 +83,20 @@ BsonMapper.Global.Entity<Order>()
 ```
 
 LiteDB will respect if you `Products` field are null or empty list when restore from datafile. If you do not use `Include` in query, classes are loaded with only `ID` setted (all other properties will stay with default/null value).
+
+In v4, this include process occurs on BsonDocument engine level. That also support any level of include, just using `Path` syntax:
+
+```C#
+db.Find("orders", Query.All(), new string[] { "$.Customer", "$.Products[*]" });
+```
+
+If you are using in `LiteCollection` or `Repository` you can use Linq syntax too:
+
+```C#
+// repository fluent syntax
+db.Query<Order>()
+    .Include(x => x.Customer)
+    .Include(x => x.Products)
+    .ToList();
+```
+
