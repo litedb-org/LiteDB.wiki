@@ -69,6 +69,16 @@ customers.Insert(new Customer { Name = "Doe", Phones = new string[] { "1", "8" }
 var result = customers.Query(x => x.Phones.Contains("1")); // returns both documents
 ```
 
+### Expressions
+
+In v4 it's possible to create an index based on a expression execution with multikey values support. With this, you can index any king information that are not direct you field value, like:
+
+- `db.EnsureIndex("customer", "Name", false, "LOWER($.Name)")`
+- `db.EnsureIndex("customer", "Total", false, "SUM($.Items[*].Price)")`
+- `db.EnsureIndex("customer", "CheapBooks", false, "LOWER($.Books[@.Price < 20].Title)")`
+
+See [Expressions](Expressions) for more details about expressions.
+
 ### Limitations
 
 - Index values must have less than 512 bytes (after BSON serialization)
