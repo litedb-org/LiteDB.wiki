@@ -15,17 +15,22 @@ Examples:
 - `$.Price + 100`
 - `SUM($.Items[*].Price)`
 
-Expressions can be used in your database to:
+```C#
+var expr = new BsonExpression("SUM($.Items[*].Unity * $.Items[*].Price)");
+var total = expr.Execute(doc, true).First().AsDecimal;
+```
+
+Expressions also can be used in:
 
 - Create an index based on an expression:
     - `collection.EnsureIndex("Name", true, "LOWER($.Name)")`
     - `collection.EnsureIndex(x => x.Name, true, "LOWER($.Name)")`
-- Query documents inside a collection based on expression
+- Query documents inside a collection based on expression (full scan search)
     - `Query.EQ("SUBSTRING($.Name, 0, 1)", "T")`
 - Update shell command
-    - `db.mycol.update $.Name = LOWER($.Name) where _id = 1`
+    - `db.customers.update $.Name = LOWER($.Name) where _id = 1`
 - Create new document result in SELECT shell command
-    - `db.mycol.select $._id, ARRAY(UPPER($.Books[*].Title)) AS titles where $.Name startswith "John"`
+    - `db.customers.select $._id, ARRAY(UPPER($.Books[*].Title)) AS titles where $.Name startswith "John"`
 
 # Path 
 
