@@ -2,7 +2,7 @@
 
 Welcome to LiteDB documentation Wiki pages. Here you will find all information you need to know better LiteDB and how you can work.
 
-> This documentation is for `v3.x` version.
+> This documentation is for `v4.x` version.
 
 #### Table of Content
 
@@ -21,6 +21,7 @@ Welcome to LiteDB documentation Wiki pages. Here you will find all information y
     
 **Query**
 - [Query Documents](Queries)
+- [Expressions](Expressions)
 
 **Database**
 - [How LiteDB Works](How-LiteDB-Works)
@@ -29,10 +30,10 @@ Welcome to LiteDB documentation Wiki pages. Here you will find all information y
 - [Journaling / Recovery](Journaling-and-Recovery)
 - [Repository Pattern](LiteRepository)
 
-**Version 3 changes**
+**Version 4 changes**
 - [Portable Version](Portable-Version)
 - [How update your datafile](Update-Datafile)
-- [Changes from v1.0.x / v2.0.x](Changelog)
+- [Changes from v1.0.x / v2.0.x / v3.x.x](Changelog)
 
 **Shell**
 - [Using Shell](Shell)
