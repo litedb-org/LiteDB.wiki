@@ -1,4 +1,6 @@
-LiteDB project has a simple console application (LiteDB.Shell.exe) that can be used to work with your databases. It's very useful to see, update and test your data. Shell tool use a disconnected instance of `LiteEngine`, so each command connect (in read only if you are only quering) and execute your command and disconnect.
+LiteDB project has a simple console application (LiteDB.Shell.exe) that can be used to work with your databases. It's very useful to see, update and test your data.
+
+In v4, LiteDB back shell command support into `LiteDB.dll`, so now shell commands are part of LiteDB (not only an external tool).
 
 ### Reference
 
@@ -34,18 +36,23 @@ Syntax: `db.<collection>.<command>`
 - **`update <jsonDoc>`** - Update a existing document using `_id`
     - `db.customer.update { _id:1, Name: "Joana Doe", Age: 29 }`
 
+- **`update <field|path>=<value|expression>, [..] [where <filter>]`** - Update multiple documents fields using filter query
+    - `db.customer.update Name = "John" where _id = 1`
+    - `db.customer.update Age = $.Age + 1 where _id > 0`
+    - `db.customer.update Addresses[*].Full = Addresses[*].Street + ", " + Addresses[*].Number`
+
 - **`delete <filter>`** - Delete documents using filter syntax
     - `db.customer.delete _id = 1`
     - `db.customer.delete Name like "Jo"`
 
-- **`ensureIndex <field> [true|<jsonOptions>]`** - Create a new index on collection in field. Support json options [See Indexes](Indexes)
-    - `db.customers.ensureIndex Name true` - Create a unique index
-    - `db.customers.ensureIndex Name { unique: true, removeAccents: false }`
+- **`ensureIndex <field|name> [unique] [using <expr>]`** - Create a new index on collection in field. Support json options [See Indexes](Indexes)
+    - `db.customers.ensureIndex Name unique` - Create a unique index
+    - `db.customers.ensureIndex NameLower using LOWER($.Name)`
 
 - **`indexes`** - List all indexes on collections
     - `db.customers.indexes`
 
-- **`dropIndex <field>`** - Drop an index
+- **`dropIndex <field|name>`** - Drop an index
     - `db.customers.dropIndex Name`
 
 - **`drop`** - Drop a collection and all documents inside. Return false in not exists
@@ -66,12 +73,18 @@ Syntax: `db.<collection>.<command>`
     - `db.customer.max _id`
     - `db.customer.max Age`
 
-- **`find [filter][skip N][limit M]`** - Find documents using query filter syntax.  See `<filter>` syntax below
+- **`find [filter][skip N][limit M][includes p0, p1, ..]`** - Find documents using query filter syntax.  See `<filter>` syntax below
     - `db.customer.find`
     - `db.customer.find limit 10`
     - `db.customer.find Name = "John Doe"`
     - `db.customer.find Age between [20, 40]`
     - `db.customer.find Name LIKE "John" and Age > 30`
+    - `db.customer.find skip 10 limit 10 includes $.Orders[*]`
+
+- **`select [path|expr] as Name1, [path|expr] [where <filter>][skip N][limit M][include p0, p1, ..]`** - Find and transform documents
+    - `db.customer.select $ where Age > 30`
+    - `db.customer.select LOWER($.Addresses[*].Street)  where Age > 30`
+    - `db.customer.select $.Name as Name, ARRAY($.Addresses[@.City = 'NY']) as addresses where Age > 30`
 
 - `<filter>` = `<field> [=|>|>=|<|<=|!=|like|contains|in|between] <jsonValue>` 
 - `<filter>` = `<filter> [and|or] <filter>`
