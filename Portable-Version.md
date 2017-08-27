@@ -1,7 +1,8 @@
-LiteDB v3 target 2 platforms
+LiteDB v4 target 3 platforms in Nuget:
 
-- .NET 3.5 - Desktop/Web application
-- .NETStandard 1.4 - UWP, Mono, Xamarin
+- .NET 3.5 - For Unity3D
+- .NET 4.0 - For Desktop/Web application
+- .NETStandard 1.3 - UWP, Mono, Xamarin
 
 Xamarin support: https://xamarinhelp.com/dot-net-standard-pcl-xamarin-forms/
 
