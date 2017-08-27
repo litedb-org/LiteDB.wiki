@@ -1,7 +1,8 @@
-In LiteDB, queries must have an index on the search field to find documents. If there is no index on the field, LiteDB automatically creates a new index with default options. To make queries, you can use:
+Query filter document inside a collection in three ways:
 
-- `Query` static helper class
-- Using LINQ expressions
+- Indexed based search (best option). See (Indexes)[Indexes]
+- Full scan on BsonDocument (slower but more powerful)
+- LINQ to object (slower but convenient)
 
 ### Query implementations
 
@@ -46,10 +47,10 @@ var results = col.Find(Query.And(Query.All("Age", Query.Descending), Query.Betwe
 
 In all queries:
 
-- **Field** must have an index (by using `EnsureIndex`, `[BsonIndex]` attribute or fluent mapper. See [[Indexes]]). If there is no index, LiteDB will create a new index on the fly.
+- In index search, **Field** must be an index name or field in document.
+- When no index using, **Field** can be `Path` or an `Expression`
 - **Field** name on left side, **Value** (or values) on right side
 - Queries are executed in `BsonDocument` class before mapping to your object. You need to use the `BsonDocument` field name and BSON types values. If you are using a custom `ResolvePropertyName` or `[BsonField]` attribute, you must use your document field name and not the property name on your type. See [Object Mapping](Object-Mapping).
-- LiteDB does not support values as expressions, like `CreationDate == DueDate`.
 
 ### Find(), FindById(), FindOne() and FindAll()
 
