@@ -20,14 +20,13 @@
 **Database**
 - [How LiteDB Works](How-LiteDB-Works)
 - [Connection String](Connection-String)
-- [Transactions / Concurrency](Transactions-and-Concurrency)
 - [Journaling / Recovery](Journaling-and-Recovery)
 - [Repository Pattern](LiteRepository)
 
 **Version 4 changes**
 - [Portable Version](Portable-Version)
 - [How update your datafile](Update-Datafile)
-- [Changes from v1.0.x / v2.0.x / v3.x.x](Changelog)
+- [Changelog](Changelog)
 
 **Shell**
 - [Using Shell](Shell)
