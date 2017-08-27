@@ -11,3 +11,7 @@ Journaling is enabled by default. You can disable on string connection to get a 
 ```C#
 var db = new LiteDatabase("filename=mydata.db; journal=false");
 ``` 
+
+### Recovery
+
+When engine are writing pages into disk, datafile are not integrity. If any problem occurs during this write operation, in next access database engine must do recovery process to back to last integrity state (before starts writing). This process uses journal pages written in same disk after used area. After restore this pages to original position (backing disk to original state before stat writing) this extended area are shrinked.
