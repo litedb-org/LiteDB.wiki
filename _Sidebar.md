@@ -24,9 +24,9 @@
 - [Repository Pattern](LiteRepository)
 
 **Version 4 changes**
-- [Portable Version](Portable-Version)
-- [How update your datafile](Update-Datafile)
 - [Changelog](Changelog)
+- [How update your datafile](Update-Datafile)
+- [Portable Version](Portable-Version)
 
 **Shell**
-- [Using Shell](Shell)
+- [Using Shell - Command reference](Shell)
