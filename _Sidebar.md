@@ -15,6 +15,7 @@
     
 **Query**
 - [Query Documents](Queries)
+- [Expressions](Expressions)
 
 **Database**
 - [How LiteDB Works](How-LiteDB-Works)
@@ -23,10 +24,10 @@
 - [Journaling / Recovery](Journaling-and-Recovery)
 - [Repository Pattern](LiteRepository)
 
-**Version 3 changes**
+**Version 4 changes**
 - [Portable Version](Portable-Version)
 - [How update your datafile](Update-Datafile)
-- [Changes from v1.0.x / v2.0.x](Changelog)
+- [Changes from v1.0.x / v2.0.x / v3.x.x](Changelog)
 
 **Shell**
 - [Using Shell](Shell)
