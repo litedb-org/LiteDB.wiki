@@ -15,6 +15,13 @@ Examples:
 - `$.Price + 100`
 - `SUM($.Items[*].Price)`
 
+Expressions can be used in your database to:
+
+- Create an index based on an expression: `db.EnsureIndex(x => x.Name, "LOWER($.Name)")`
+- Query documents inside a collection based on expression: `Query.EQ("SUBSTRING($.Name, 0, 1)", "T")`
+- Update field only data
+- Select command in shell: 
+`db.mycol.select $.Name, ARRAY(UPPER($.Books[*].Title)) AS titles where $.Name startswith "John"`
 
 # Path 
 
@@ -34,7 +41,7 @@ Path also support expression to filter child node
 
 Inside array, `@` represent current sub document. It's possible use functions inside expressions too:
 
-- `$.Books[SUBSTRING(LOWER(@.Title), 1, 1) = 'j']` - Return all books with title starts with T or t.
+- `$.Books[SUBSTRING(LOWER(@.Title), 0, 1) = 'j']` - Return all books with title starts with T or t.
 
 # Functions
 
