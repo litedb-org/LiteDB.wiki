@@ -59,6 +59,6 @@ using(var db = new LiteDatabase("mydb.db"))
 - **`InsertBulk`** - Used for inserting a high volume of documents. Breaks documents into batches and controls transaction per batch. This method keeps memory usage low by cleaning a cache after each batch inserted.
 - **`Update`** - Update one document identified by `_id` field. If not found, returns false
 - **`Delete`** - Delete document by `_id` or by a `Query` result. If not found, returns false
-- **`Find`** - Find documents using LiteDB queries. See [Query](Query)
+- **`Find`** - Find documents using LiteDB queries. See [Query](Queries)
 - **`EnsureIndex`** - Create a new index in a field. See [Indexes](Indexes)
 - **`DropIndex`** - Drop an existing index
