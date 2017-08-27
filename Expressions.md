@@ -17,11 +17,15 @@ Examples:
 
 Expressions can be used in your database to:
 
-- Create an index based on an expression: `db.EnsureIndex(x => x.Name, "LOWER($.Name)")`
-- Query documents inside a collection based on expression: `Query.EQ("SUBSTRING($.Name, 0, 1)", "T")`
-- Update field only data
-- Select command in shell: 
-`db.mycol.select $.Name, ARRAY(UPPER($.Books[*].Title)) AS titles where $.Name startswith "John"`
+- Create an index based on an expression:
+    - `collection.EnsureIndex("Name", true, "LOWER($.Name)")`
+    - `collection.EnsureIndex(x => x.Name, true, "LOWER($.Name)")`
+- Query documents inside a collection based on expression
+    - `Query.EQ("SUBSTRING($.Name, 0, 1)", "T")`
+- Update shell command
+    - `db.mycol.update $.Name = LOWER($.Name) where _id = 1`
+- Create new document result in SELECT shell command
+    - `db.mycol.select $._id, ARRAY(UPPER($.Books[*].Title)) AS titles where $.Name startswith "John"`
 
 # Path 
 
@@ -45,3 +49,49 @@ Inside array, `@` represent current sub document. It's possible use functions in
 
 # Functions
 
+Functions are always works in `IEnumerable<BsonValue>` as input/output parameters.
+
+- `LOWER($.Name)` - Returns `IEnumerable` with a single element
+- `LOWER($.Books[*].Title)` - Returns `IEnumerable` with all values in lower case
+
+## String
+
+String function will work only if your `<values>` are string. Any other data type will skip results
+
+- `LOWER(<values>)` : Same `ToLower()` from `String`. Returns a string
+- `UPPER(<values>)` : Same `ToUpper()` from `String`. Returns a string
+- `SUBSTRING(<values>, <index>, <length>)` : Same `Substring()` from `String`. Returns a string
+- `LPAD(<values>, <totalWidth>, <paddingChar>)` : Same `PadLeft()` from `String`. Returns a string
+- `RPAD(<values>, <totalWidth>, <paddingChar>)` : Same `PadRight()` from `String`. Returns a string
+- `FORMAT(<values>, <format>)` : Same `Format()` from `String`. Works if any data type (use `RawValue`). Returns a string
+
+## Operators
+
+Operators are function to implement same math syntax.
+
+- `ADD(<left>, <right>)` : Same as `<left> + <right>` - Returns a number result with both sides are number. If any side are string, concat values and return as string.
+- `MINUS(<left>, <right>)` : Same as `<left> - <right>` - Returns a number
+- `MULTIPLY(<left>, <right>)` : Same as `<left> * <right>` - Returns a number
+- `DIVIDE(<left>, <right>)` : Same as `<left> / <right>` - Returns a number
+- `EQ(<left>, <right>)` : Same as `<left> = <right>`. Returns a boolean
+- `NEQ(<left>, <right>)` : Same as `<left> != <right>`. Returns a boolean
+- `GT(<left>, <right>)` : Same as `<left> != <right>`. Returns a boolean
+- `GTE(<left>, <right>)` : Same as `<left> >= <right>`. Returns a boolean
+- `LT(<left>, <right>)` : Same as `<left> < <right>`. Returns a boolean
+- `LTE(<left>, <right>)` : Same as `<left> <= <right>`. Returns a boolean
+- `AND(<left>, <right>)` : Same as `<left> && <right>`. Left and right must be a boolean and returns a boolean
+- `OR(<left>, <right>)` : Same as `<left> || <right>`. Left and right must be a boolean and returns a boolean
+
+## Agregates
+
+- `SUM(<values>)` - Sum all number values and returns a number
+- `COUNT(<values>)` - Count all values and returns a integer
+
+## DataType
+
+- `ARRAY(<values>)` - Convert all values into a single array
+- `IS_DATE(<values>)` - Return true for each value that are date
+- `IS_NUMBER(<values>)` - Return true for each value that are a number
+- `IS_STRING(<values>)` - Return true for each value that are string
+
+All function are static methods from `BsonExpression`.
