@@ -63,40 +63,48 @@ Functions are always works in `IEnumerable<BsonValue>` as input/output parameter
 
 String function will work only if your `<values>` are string. Any other data type will skip results
 
-- `LOWER(<values>)` : Same `ToLower()` from `String`. Returns a string
-- `UPPER(<values>)` : Same `ToUpper()` from `String`. Returns a string
-- `SUBSTRING(<values>, <index>, <length>)` : Same `Substring()` from `String`. Returns a string
-- `LPAD(<values>, <totalWidth>, <paddingChar>)` : Same `PadLeft()` from `String`. Returns a string
-- `RPAD(<values>, <totalWidth>, <paddingChar>)` : Same `PadRight()` from `String`. Returns a string
-- `FORMAT(<values>, <format>)` : Same `Format()` from `String`. Works if any data type (use `RawValue`). Returns a string
+| Function | Description |
+| --- | --- |
+| `LOWER(<values>)` | Same `ToLower()` from `String`. Returns a string |
+| `UPPER(<values>)` | Same `ToUpper()` from `String`. Returns a string |
+| `SUBSTRING(<values>, <index>, <length>)` | Same `Substring()` from `String`. Returns a string |
+| `LPAD(<values>, <totalWidth>, <paddingChar>)` | Same `PadLeft()` from `String`. Returns a string |
+| `RPAD(<values>, <totalWidth>, <paddingChar>)` | Same `PadRight()` from `String`. Returns a string |
+| `FORMAT(<values>, <format>)` | Same `Format()` from `String`. Works if any data type (use `RawValue`). Returns a string |
 
 ## Operators
 
-Operators are function to implement same math syntax.
+Operators are function to implement same math syntax. Support
 
-- `ADD(<left>, <right>)` : Same as `<left> + <right>` - Returns a number result with both sides are number. If any side are string, concat values and return as string.
-- `MINUS(<left>, <right>)` : Same as `<left> - <right>` - Returns a number
-- `MULTIPLY(<left>, <right>)` : Same as `<left> * <right>` - Returns a number
-- `DIVIDE(<left>, <right>)` : Same as `<left> / <right>` - Returns a number
-- `EQ(<left>, <right>)` : Same as `<left> = <right>`. Returns a boolean
-- `NEQ(<left>, <right>)` : Same as `<left> != <right>`. Returns a boolean
-- `GT(<left>, <right>)` : Same as `<left> != <right>`. Returns a boolean
-- `GTE(<left>, <right>)` : Same as `<left> >= <right>`. Returns a boolean
-- `LT(<left>, <right>)` : Same as `<left> < <right>`. Returns a boolean
-- `LTE(<left>, <right>)` : Same as `<left> <= <right>`. Returns a boolean
-- `AND(<left>, <right>)` : Same as `<left> && <right>`. Left and right must be a boolean and returns a boolean
-- `OR(<left>, <right>)` : Same as `<left> || <right>`. Left and right must be a boolean and returns a boolean
+| Function | Shortcut | Info |
+| --- | --- | --- |
+| `ADD(<left>, <right>)`| `<left> + <right>` | If any side are string, concat values and return as string. |
+| `MINUS(<left>, <right>)` | `<left> - <right>` |  |
+| `MULTIPLY(<left>, <right>)` | `<left> * <right>` |  |
+| `DIVIDE(<left>, <right>)` | `<left> / <right>` |  |
+| `EQ(<left>, <right>)` | `<left> = <right>` |  |
+| `NEQ(<left>, <right>)` | `<left> != <right>` |  |
+| `GT(<left>, <right>)` | `<left> != <right>` |  |
+| `GTE(<left>, <right>)` | `<left> >= <right>` |  |
+| `LT(<left>, <right>)` | `<left> < <right>` |  |
+| `LTE(<left>, <right>)` | `<left> <= <right>` |  |
+| `AND(<left>, <right>)` | `<left> && <right>` | Left and right must be a boolean |
+| `OR(<left>, <right>)` | `<left> \|\| <right>` | Left and right must be a boolean |
 
 ## Agregates
 
-- `SUM(<values>)` - Sum all number values and returns a number
-- `COUNT(<values>)` - Count all values and returns a integer
+| Function | Description |
+| --- | --- |
+| `SUM(<values>)` | Sum all number values and returns a number |
+| `COUNT(<values>)` | Count all values and returns a integer |
 
 ## DataType
 
-- `ARRAY(<values>)` - Convert all values into a single array
-- `IS_DATE(<values>)` - Return true for each value that are date
-- `IS_NUMBER(<values>)` - Return true for each value that are a number
-- `IS_STRING(<values>)` - Return true for each value that are string
+| Function | Description |
+| --- | --- |
+| `ARRAY(<values>)` | Convert all values into a single array
+| `IS_DATE(<values>)` | Return true for each value that are date
+| `IS_NUMBER(<values>)` | Return true for each value that are a number
+| `IS_STRING(<values>)` | Return true for each value that are string
 
 All function are static methods from `BsonExpression`.
