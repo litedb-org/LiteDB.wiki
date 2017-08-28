@@ -1,6 +1,6 @@
 Query filter document inside a collection in three ways:
 
-- Indexed based search (best option). See (Indexes)[Indexes]
+- Indexed based search (best option). See [Indexes](Indexes)
 - Full scan on BsonDocument (slower but more powerful)
 - LINQ to object (slower but convenient)
 
@@ -99,12 +99,12 @@ var count = collection.Find(Query.EQ("Name", "John Doe")).Count();
 
 ### Min() and Max()
 
-LiteDB uses a skip list implementation for indices (See [Indexes](Indexes)). Collections offer `Min` and `Max` index values. The implementation is:
+LiteDB uses a skip list implementation for indexes (See [Indexes](Indexes)). Collections offer `Min` and `Max` index values. The implementation is:
 
 - **`Min`** - Read head index node (MinValue BSON data type) and move to next node. This node is the lowest value in index. If index are empty, returns MinValue. Lowest value is not the first value!
 - **`Max`** - Read tail index node (MaxValue BSON data type) and move to previous node. This node is the highest value on index. If index are empty, returns MaxValue. Highest value is not the last value!
 
-This `Max` operation are used on `AutoId` for `Int32` types. It's fast to get this value because it needs to read only two index nodes (tail + previous).
+Min/Max required a created index in field.
 
 ### LINQ expressions
 
@@ -123,6 +123,13 @@ col.Find(x => x.Name.StartsWith("John") && x.Age > 30)
 // where PhoneNumbers is string[]
 col.Find(x => x.PhoneNumbers.Contains("555-1234"))
 // Query.EQ("PhoneNumbers", "555-1234")
+
+// create index on Number inside phone array
+col.EnsureIndex(x => x.Phones[0].Number); // ignore 0 index: it's just a syntax to access child
+// db.EnsureIndex("col", "Phones.Number", false, "$.Phones[*].Number)
+
+col.Find(x => x.Phones.Select(z => z.Number == "555-1234")) // another way to access child
+// Query.EQ("Phones.Numbers", "555-1234")
 
 col.Find(x => !(x.Age > 30))
 // Query.Not(Query.GT("Age", 30))
