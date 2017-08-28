@@ -99,56 +99,14 @@ var doe = doc["customerLastName"].AsString;
 
 ### AutoId
 
-By default, typed documents will receive an auto **Id** value on insert. LiteDB support auto-id for this data types: 
+In v4, AutoId is moved to engine level (BsonDocument). There are 4 built-in auto-id implemented:
 
-|.NET data type  |New Value                                     |
-|----------------|----------------------------------------------|
-|`ObjectId`      |`ObjectId.NewObjectId()`                      |
-|`Guid`          |`Guid.NewGuid()`                              |
-|`Int32`         |Auto-increment, per collection, starting in 1 |
+- `ObjectId`: `ObjectId.NewObjectId()`
+- `Guid`: `Guid.NewGuid()` method
+- `Int32/Int64`: New collection sequence
+- `DateTime`: `DateTime.Now`
 
-But if you don't want to use any of the built-in methods, or want to use another data type for **Id**, you can set it yourself:
-
-```C#
-var customer = new Customer { Id = "john-doe", Name = "John Doe" };
-```
-
-You also can create your own auto-id function, using `RegisterAutoId<T>`:
-
-```C#
-BsonMapper.Global.RegisterAutoId<long>
-(
-    isEmpty: (value) => value == 0,
-    newId: (collection) => DateTime.UtcNow.Ticks
-);
-
-public class Calendar
-{
-    public long CalendarId { get; set; }
-}
-```
-
-- `isEmpty` returns true to indicate when this type is considered empty. In this example, zero will be an empty value.
-- `newId` returns a new id value. It takes a `LiteCollection<BsonDocument>` instance as an input parameter that you may use to determine the new Id. In this example, the collection is ignored and the current Ticks value is returned.
-
-### Index definition
-    
-`BsonMapper` supports index definition directly on a property using the `[BsonIndex]` attribute. You can define your index as unique (default is non-unique). LiteDB also support auto-create index when you run a query without an index.
-
-```C#
-public class Customer
-{
-    public int Id { get; set; }
-    
-    [BsonIndex]
-    public string Name { get; set; }
-    
-    [BsonIndex(true)]
-    public string Email { get; set; }
-}
-```
-
-Do not use `[BsonIndex]` attribute on your **Id** primary key property. This property already has an unique index with the default options.
+Auto Id are used only when there `_id` is missing when inserting. In strong-typed document, `BsonMapper` remove `_id` field from "empty" values (like `0` in `Int` or `Guid.Empty` in `Guid`)
 
 ### Fluent Mapping
 
@@ -162,7 +120,5 @@ var mapper = BsonMapper.Global;
 mapper.Entity<MyEntity>()
     .Id(x => x.MyCustomKey) // set your document ID
     .Ignore(x => x.DoNotSerializeThis) // ignore this property (do not store)
-    .Field(x => x.CustomerName, "cust_name") // rename document field
-    .Index(x => x.Address.Number, true); // create unique index
-
+    .Field(x => x.CustomerName, "cust_name"); // rename document field
 ```
