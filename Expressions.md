@@ -82,6 +82,7 @@ Operators are function to implement same math syntax. Support
 | `MINUS(<left>, <right>)` | `<left> - <right>` |  |
 | `MULTIPLY(<left>, <right>)` | `<left> * <right>` |  |
 | `DIVIDE(<left>, <right>)` | `<left> / <right>` |  |
+| `MOD(<left>, <right>)` | `<left> % <right>` |  |
 | `EQ(<left>, <right>)` | `<left> = <right>` |  |
 | `NEQ(<left>, <right>)` | `<left> != <right>` |  |
 | `GT(<left>, <right>)` | `<left> != <right>` |  |
@@ -90,6 +91,7 @@ Operators are function to implement same math syntax. Support
 | `LTE(<left>, <right>)` | `<left> <= <right>` |  |
 | `AND(<left>, <right>)` | `<left> && <right>` | Left and right must be a boolean |
 | `OR(<left>, <right>)` | `<left> \|\| <right>` | Left and right must be a boolean |
+| `IIF(<condition>, <ifTrue>, <ifFalse>)`| - | Condition must be a boolean value |
 
 ## Agregates
 
@@ -97,6 +99,9 @@ Operators are function to implement same math syntax. Support
 | --- | --- |
 | `SUM(<values>)` | Sum all number values and returns a number |
 | `COUNT(<values>)` | Count all values and returns a integer |
+| `MIN(<values>)` | Get min value in value list |
+| `MAX(<values>)` | Get max value in value list |
+| `AVG(<values>)` | Calculate avarege in list of values |
 
 ## DataType
 
