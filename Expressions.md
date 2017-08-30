@@ -59,6 +59,25 @@ Functions are always works in `IEnumerable<BsonValue>` as input/output parameter
 - `LOWER($.Name)` - Returns `IEnumerable` with a single element
 - `LOWER($.Books[*].Title)` - Returns `IEnumerable` with all values in lower case
 
+## Operators
+
+Operators are function to implement same math syntax. Support
+
+- `ADD(<left>, <right>)`: `<left> + <right>` (If any side are string, concat values and return as string.)
+- `MINUS(<left>, <right>)`: `<left> - <right>`
+- `MULTIPLY(<left>, <right>)`: `<left> * <right>`
+- `DIVIDE(<left>, <right>)`: `<left> / <right>`
+- `MOD(<left>, <right>)`: `<left> % <right>`
+- `EQ(<left>, <right>)`: `<left> = <right>`
+- `NEQ(<left>, <right>)`: `<left> != <right>`
+- `GT(<left>, <right>)`: `<left> != <right>`
+- `GTE(<left>, <right>)`: `<left> >= <right>`
+- `LT(<left>, <right>)`: `<left> < <right>`
+- `LTE(<left>, <right>)`: `<left> <= <right>`
+- `AND(<left>, <right>)`: `<left> && <right>` (Left and right must be a boolean)
+- `OR(<left>, <right>)`: `<left> || <right>`: Left and right must be a boolean)
+- `IIF(<condition>, <ifTrue>, <ifFalse>)`: (Condition must be a boolean value)
+
 ## String
 
 String function will work only if your `<values>` are string. Any other data type will skip results
@@ -72,27 +91,6 @@ String function will work only if your `<values>` are string. Any other data typ
 | `RPAD(<values>, <totalWidth>, <paddingChar>)` | Same `PadRight()` from `String`. Returns a string |
 | `FORMAT(<values>, <format>)` | Same `Format()` from `String`. Works if any data type (use `RawValue`). Returns a string |
 
-## Operators
-
-Operators are function to implement same math syntax. Support
-
-| Function | Shortcut | Info |
-| --- | --- | --- |
-| `ADD(<left>, <right>)`| `<left> + <right>` | If any side are string, concat values and return as string. |
-| `MINUS(<left>, <right>)` | `<left> - <right>` |  |
-| `MULTIPLY(<left>, <right>)` | `<left> * <right>` |  |
-| `DIVIDE(<left>, <right>)` | `<left> / <right>` |  |
-| `MOD(<left>, <right>)` | `<left> % <right>` |  |
-| `EQ(<left>, <right>)` | `<left> = <right>` |  |
-| `NEQ(<left>, <right>)` | `<left> != <right>` |  |
-| `GT(<left>, <right>)` | `<left> != <right>` |  |
-| `GTE(<left>, <right>)` | `<left> >= <right>` |  |
-| `LT(<left>, <right>)` | `<left> < <right>` |  |
-| `LTE(<left>, <right>)` | `<left> <= <right>` |  |
-| `AND(<left>, <right>)` | `<left> && <right>` | Left and right must be a boolean |
-| `OR(<left>, <right>)` | `<left> \|\| <right>` | Left and right must be a boolean |
-| `IIF(<condition>, <ifTrue>, <ifFalse>)`| - | Condition must be a boolean value |
-
 ## Agregates
 
 | Function | Description |
@@ -101,7 +99,7 @@ Operators are function to implement same math syntax. Support
 | `COUNT(<values>)` | Count all values and returns a integer |
 | `MIN(<values>)` | Get min value in value list |
 | `MAX(<values>)` | Get max value in value list |
-| `AVG(<values>)` | Calculate avarege in list of values |
+| `AVG(<values>)` | Calculate average in list of values |
 
 ## DataType
 
