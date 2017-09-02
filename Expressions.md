@@ -114,6 +114,7 @@ All aggregates functions works in a single document and always with an IEnumerab
 | Function | Description |
 | --- | --- |
 | `ARRAY(<values>)` | Convert all values into a single array
+| `JSON(<values>)` | Deserialize string value into a `BsonDocument` value
 | `IS_DATE(<values>)` | Return true for each value that are date
 | `IS_NUMBER(<values>)` | Return true for each value that are a number
 | `IS_STRING(<values>)` | Return true for each value that are string
