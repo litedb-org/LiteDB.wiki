@@ -78,6 +78,12 @@ Operators are function to implement same math syntax. Support
 - `OR(<left>, <right>)`: `<left> || <right>`: Left and right must be a boolean)
 - `IIF(<condition>, <ifTrue>, <ifFalse>)`: (Condition must be a boolean value)
 
+### Examples
+
+- `db.dummy.select ((2 + 11 % 7)-2)/3` => `1.33333`
+- `db.dummy.select 'My Id is ' + $._id => `"My Id is 1"`
+- `db.customers.select $._id, IIF($._id < 20, 'Less', 'Greater') + ' than twenty' as Info
+    - => `{ _id: 1, Info: "Less than twenty" }`
 ## String
 
 String function will work only if your `<values>` are string. Any other data type will skip results
