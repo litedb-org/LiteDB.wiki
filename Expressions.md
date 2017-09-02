@@ -81,7 +81,7 @@ Operators are function to implement same math syntax. Support
 ### Examples
 
 - `db.dummy.select ((2 + 11 % 7)-2)/3` => `1.33333`
-- `db.dummy.select 'My Id is ' + $._id => `"My Id is 1"`
+- `db.dummy.select 'My Id is ' + $._id` => `"My Id is 1"`
 - `db.customers.select $._id, IIF($._id < 20, 'Less', 'Greater') + ' than twenty' as Info`
     - => `{ _id: 1, Info: "Less than twenty" }`
 ## String
