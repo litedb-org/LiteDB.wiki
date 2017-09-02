@@ -91,7 +91,7 @@ String function will work only if your `<values>` are string. Any other data typ
 | `RPAD(<values>, <totalWidth>, <paddingChar>)` | Same `PadRight()` from `String`. Returns a string |
 | `FORMAT(<values>, <format>)` | Same `Format()` from `String`. Works if any data type (use `RawValue`). Returns a string |
 
-## Agregates
+## Aggregates
 
 | Function | Description |
 | --- | --- |
@@ -100,6 +100,8 @@ String function will work only if your `<values>` are string. Any other data typ
 | `MIN(<values>)` | Get min value in value list |
 | `MAX(<values>)` | Get max value in value list |
 | `AVG(<values>)` | Calculate average in list of values |
+
+All aggregates functions works in a single document and always with an IEnumerable selector of an array: (`SUM($.Items[*].Price)`)
 
 ## DataType
 
