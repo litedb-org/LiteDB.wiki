@@ -34,6 +34,8 @@ public class Order
 }
 ```
 
+Note that `BsonRef` decorates the full object being referenced, not an int `customerid` field that references an object in the other collection.
+
 Or use fluent API:
 
 ```C#
