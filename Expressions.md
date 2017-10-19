@@ -70,7 +70,7 @@ Operators are function to implement same math syntax. Support
 - `MOD(<left>, <right>)`: `<left> % <right>`
 - `EQ(<left>, <right>)`: `<left> = <right>`
 - `NEQ(<left>, <right>)`: `<left> != <right>`
-- `GT(<left>, <right>)`: `<left> != <right>`
+- `GT(<left>, <right>)`: `<left> > <right>`
 - `GTE(<left>, <right>)`: `<left> >= <right>`
 - `LT(<left>, <right>)`: `<left> < <right>`
 - `LTE(<left>, <right>)`: `<left> <= <right>`
