@@ -33,7 +33,7 @@ var results = col.Find(Query.And(
 var results = col.Find(Query.StartsWith("Name", "Jo"));
 
 // Query using multikey index (where products are an array of embedded documents)
-var results = col.Find(Query.GT("Products.Price", 100))
+var results = col.Find(Query.GT("Products[*].Price", 100))
 
 // Execute Func in each key in Name index
 var results = col.Find(Query.Where("Name", name => name.AsString.Length > 20));
@@ -126,10 +126,10 @@ col.Find(x => x.PhoneNumbers.Contains("555-1234"))
 
 // create index on Number inside phone array
 col.EnsureIndex(x => x.Phones[0].Number); // ignore 0 index: it's just a syntax to access child
-// db.EnsureIndex("col", "Phones.Number", false, "$.Phones[*].Number)
+// db.EnsureIndex("col", "Phones[*].Number", false, "$.Phones[*].Number)
 
 col.Find(x => x.Phones.Select(z => z.Number == "555-1234")) // another way to access child
-// Query.EQ("Phones.Numbers", "555-1234")
+// Query.EQ("Phones[*].Numbers", "555-1234")
 
 col.Find(x => !(x.Age > 30))
 // Query.Not(Query.GT("Age", 30))
