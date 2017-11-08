@@ -23,6 +23,11 @@ Documents are schema-less, even if they are in the same collection. So, you can 
 
 - Numbers (Int32, Int64, Double or Decimal) have the same order. If you mix these number types in the same document field, LiteDB will convert them to `Decimal` when comparing.
 
+### Primary key
+
+By default primary key `_id` will be created and inserted automatically when you call method `LiteCollection.Insert()` . 
+However it won't be created if Custom types are used in Id property.
+
 ### EnsureIndex()
 
 Indexes are created via `EnsureIndex`. This instance method ensures an index: create the index if it does not exist or do nothing if already exists. In v4 there is no more re-create index in change definition. If you want re-create an index you must drop before and runs `EnsureIndex` again.
