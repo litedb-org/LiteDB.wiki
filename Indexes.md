@@ -23,9 +23,9 @@ Documents are schema-less, even if they are in the same collection. So, you can 
 
 - Numbers (Int32, Int64, Double or Decimal) have the same order. If you mix these number types in the same document field, LiteDB will convert them to `Decimal` when comparing.
 
-### Primary key
+### Primary key (= auto id) 
 
-By default primary key `_id` will be created and inserted automatically when you call method `LiteCollection.Insert()` . 
+Primary key is also one of the indexes. By default primary key `_id` will be created and inserted automatically when you call method `col.Insert()` . 
 However it won't be created if Custom types are used in Id property.
 
 ### EnsureIndex()
