@@ -106,6 +106,8 @@ String function will work only if your `<values>` are string. Any other data typ
 | `MIN(<values>)` | Get min value in value list |
 | `MAX(<values>)` | Get max value in value list |
 | `AVG(<values>)` | Calculate average in list of values |
+| `FIRST(<values>)` | Get first value from list of values |
+| `LAST(<values>)` | Get last value from list of values |
 
 All aggregates functions works in a single document and always with an IEnumerable selector of an array: (`SUM($.Items[*].Price)`)
 
