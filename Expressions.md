@@ -5,9 +5,11 @@ Expressions are path or formulas to access and modify your document data. Based 
 - Path starts with `$`: `$.Address.Street`
 - Int values starts with `[0-9]*`: `123`
 - Double values starts with `[0-9].[0-9]`: `123.45`
-- Strings are represented with a single `'`: `'Hello World'`
+- Strings are represented with a single quote `'`: `'Hello World'`
 - Null are just `null`
 - Bool are represented using `true` or `false` keyword.
+- Document starts with `{ key1: <value|expression>, key2: ... }`
+- Arrays are represented with `[expression, path, ...]`
 - Functions are represented with `FUNCTION_NAME(par1, par2, ...)`: `LOWER($.Name)`
 
 Examples:
