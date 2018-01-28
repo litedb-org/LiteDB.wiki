@@ -55,7 +55,7 @@ using(var db = new LiteDatabase("mydb.db"))
 
 ### LiteCollection API Instance Methods
 
-- **`Insert`** - Inserts a new document or an `IEnumberable` of documents. If your document has no `_id` field, Insert will create a new one using `ObjectId`. If you have a mapped object, `AutoId` can be used. See [Object Mapping](Object-Mapping)
+- **`Insert`** - Inserts a new document or an `IEnumerable` of documents. If your document has no `_id` field, Insert will create a new one using `ObjectId`. If you have a mapped object, `AutoId` can be used. See [Object Mapping](Object-Mapping)
 - **`InsertBulk`** - Used for inserting a high volume of documents. Breaks documents into batches and controls transaction per batch. This method keeps memory usage low by cleaning a cache after each batch inserted.
 - **`Update`** - Update one document identified by `_id` field. If not found, returns false
 - **`Delete`** - Delete document by `_id` or by a `Query` result. If not found, returns false
