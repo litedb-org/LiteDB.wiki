@@ -13,8 +13,7 @@ LiteDatabase can be initialize using a string connection, with `key1=value1; key
 - **`Upgrade`** (bool): If true, try upgrade datafile from old version (v2) (default: null)
 - **`Log`** (byte): Debug messages from database - use `LiteDatabase.Log` (default: Logger.NONE)
 - **`Async`** (bool): Support "sync over async" file stream creation to use in UWP access any disk folder (only for NetStandard, default: false)
-
-
+- **`Flush`** (bool): Write data direct to disk avoiding OS cache (not available in NET35, default: false) (v4.1.2)
 
 ### Example
 
