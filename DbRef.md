@@ -84,7 +84,7 @@ BsonMapper.Global.Entity<Order>()
     .DbRef(x => x.Products, "products");
 ```
 
-LiteDB will respect if you `Products` field are null or empty list when restore from datafile. If you do not use `Include` in query, classes are loaded with only `ID` setted (all other properties will stay with default/null value).
+LiteDB will respect if your `Products` field are null or empty list when restore from datafile. If you do not use `Include` in query, classes are loaded with only `ID` set (all other properties will stay with default/null value).
 
 In v4, this include process occurs on BsonDocument engine level. That also support any level of include, just using `Path` syntax:
 
