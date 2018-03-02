@@ -51,7 +51,7 @@ Now, when you store `Order` you are storing only link reference.
 Order => { _id: 123, Customer: { $id: 4, $ref: "customers"} }
 ```
 
-### Quering results
+### Querying results
 
 When you query a document with a cross collection reference, you can auto load references using `Include` method before query. 
 
