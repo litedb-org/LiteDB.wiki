@@ -1,4 +1,4 @@
-LiteDB is a document database, so there is no JOIN between collections. You can use embedded documents (sub-documents) or create a reference between collections. To create this reference you ca use `[BsonRef]` attribute or use `DbRef` method from fluent API mapper.
+LiteDB is a document database, so there is no JOIN between collections. You can use embedded documents (sub-documents) or create a reference between collections. To create this reference you can use `[BsonRef]` attribute or use `DbRef` method from fluent API mapper.
 
 ### Mapping a reference on database initialization
 
