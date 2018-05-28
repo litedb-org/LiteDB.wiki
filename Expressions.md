@@ -183,6 +183,6 @@ Date parts are strings used in `DATEADD` and `DATEDIFF`
 | `EXTEND(<src>, <extend>)` | Copy, into source document, all field from extend document `EXTEND({a:1}, {b:2})` = `{a:1, b:2}`
 | `JSON(<strings>)` | Deserialize string value into a `BsonDocument` value. `JSON('{a:1}')` = `{a:1}`
 | `KEYS(<docs>)` | Returns all keys from all documents. `KEYS({a:1, b:2})` = `a`, `b`
-
+| `LENGTH(<values>)`| Returns value length (String.Length or Array.Length or ByteArray.Length or Document.Keys.Length)
 
 All function are static methods from `BsonExpression`.
