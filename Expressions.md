@@ -79,7 +79,6 @@ Operators are function to implement same math syntax. Support
 - `LTE(<left>, <right>)`: `<left> <= <right>`
 - `AND(<left>, <right>)`: `<left> && <right>` (Left and right must be a boolean)
 - `OR(<left>, <right>)`: `<left> || <right>`: Left and right must be a boolean)
-- `IIF(<condition>, <ifTrue>, <ifFalse>)`: (Condition must be a boolean value)
 
 ### Examples
 
@@ -111,6 +110,7 @@ String function will work only if your `<values>` are string. Any other data typ
 | `AVG(<values>)` | Calculate average in list of values
 | `FIRST(<values>)` | Get first value from list of values
 | `LAST(<values>)` | Get last value from list of values
+| `ARRAY(<values>)` | Convert all values into a single array
 
 All aggregates functions works in a single document and always with an IEnumerable selector of an array: (`SUM($.Items[*].Price)`)
 
@@ -118,7 +118,8 @@ All aggregates functions works in a single document and always with an IEnumerab
 
 | Function | Description
 | --- | ---
-| `ARRAY(<values>)` | Convert all values into a single array
+| `EXTEND(<src>, <extend>)` | Copy, into source document, all field from extend document `EXTEND({a:1}, {b:2})` = `{a:1, b:2}`
+| `JSON(<strings>)` | Deserialize string value into a `BsonDocument` value. `JSON('{a:1}')` = `{a:1}`
 | `IS_MINVALUE(<values>)` | Return true for each value that are minvalue
 | `IS_NULL(<values>)` | Return true for each value that are null
 | `IS_INT32(<values>)` or `IS_INT(<values>)` | Return true for each value that are int
@@ -176,13 +177,12 @@ Date parts are strings used in `DATEADD` and `DATEDIFF`
 
 `db.orders.select { in_days: DATEDIFF('day', $.DueDate, DATE()) }`
 
-## Object
+## Misc
 
 | Function | Description
 | --- | ---
-| `EXTEND(<src>, <extend>)` | Copy, into source document, all field from extend document `EXTEND({a:1}, {b:2})` = `{a:1, b:2}`
-| `JSON(<strings>)` | Deserialize string value into a `BsonDocument` value. `JSON('{a:1}')` = `{a:1}`
 | `KEYS(<docs>)` | Returns all keys from all documents. `KEYS({a:1, b:2})` = `a`, `b`
+| `IIF(<condition>, <ifTrue>, <ifFalse>)` | Condition must be a boolean value
 | `LENGTH(<values>)`| Returns value length (String.Length or Array.Length or ByteArray.Length or Document.Keys.Length)
 
 All function are static methods from `BsonExpression`.
