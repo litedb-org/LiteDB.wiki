@@ -24,7 +24,7 @@ About document field **values**:
 - When a field is indexed, the value must be less then 512 bytes after BSON serialization.
 - Non-indexed values themselves have no size limit, but the whole document is limited to 1Mb after BSON serialization. This size includes all extra bytes that are used by BSON.
 - `_id` field cannot be: `Null`, `MinValue` or `MaxValue`
-- `_id` is unique indexed field, so value must be less then 512 bytes
+- `_id` is unique indexed field, so value must be less than 512 bytes
 
 About .NET classes
 
