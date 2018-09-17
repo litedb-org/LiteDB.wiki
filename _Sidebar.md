@@ -26,7 +26,7 @@
 
 **Version 4 changes**
 - [Changelog](Changelog)
-- [How update your datafile](Update-Datafile)
+- [How to update your datafile](Update-Datafile)
 - [Portable Version](Portable-Version)
 
 **Shell**
