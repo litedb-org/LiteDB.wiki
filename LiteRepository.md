@@ -31,4 +31,4 @@ using(var db = new LiteRepository(connectionString))
 
 Collection names could be omited and will be resolved by new `BsonMapper.ResolveCollectionName` function (default: `typeof(T).Name`).
 
-This API was inspired in this great project [NPoco Micro-ORM](https://github.com/schotime/NPoco)
+This API was inspired by this great project [NPoco Micro-ORM](https://github.com/schotime/NPoco)
