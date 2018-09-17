@@ -22,7 +22,7 @@
 - [Connection String](Connection-String)
 - [Journaling / Recovery](Journaling-and-Recovery)
 - [Concurrency](Concurrency)
-- [Repository Pattern](LiteRepository)
+- [Repository Pattern](Repository-Pattern)
 
 **Version 4 changes**
 - [Changelog](Changelog)
