@@ -32,7 +32,7 @@ col.Include(x => x.Users)
 `(Seek([Age] > 10) and Filter([Name] startsWith "John"))`
 (preparing to new visual LiteDB database management tool)
 
-## Break changes
+## Breaking changes
 - Remove transactions
 - Remove auto-id register function for custom type
 - Remove index definitions on mapper (fluent/attribute)
