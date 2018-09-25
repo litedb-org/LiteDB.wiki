@@ -19,7 +19,7 @@ using(var db = new LiteDatabase("mydb.db"))
     // Get collection instance
     var col = db.GetCollection<Customer>("customer");
     
-    // Insert document to collection - if collection do not exits, create now
+    // Insert document to collection - if collection do not exists, create now
     col.Insert(new Customer { Id = 1, Name = "John Doe" });
     
     // Create, if not exists, new index on Name field
