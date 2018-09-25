@@ -35,7 +35,7 @@ using(var db = new LiteDatabase("mydb.db"))
     // Get collection instance
     var col = db.GetCollection("customer");
     
-    // Insert document to collection - if collection do not exits, create now
+    // Insert document to collection - if collection do not exists, create now
     col.Insert(new BsonDocument().Add("_id", 1).Add("Name", "John Doe"));
     
     // Create, if not exists, new index on Name field
@@ -49,7 +49,7 @@ using(var db = new LiteDatabase("mydb.db"))
 
 - **`GetCollection<T>`** - This method returns a new instance of `LiteCollection`. If `<T>` is omitted, `<T>` is `BsonDocument`. This is the only way to get a collection instance.
 - **`RenameCollection`** - Rename a collection name only - do not change any document
-- **`CollectionExists`** - Check if a collection already exits in database
+- **`CollectionExists`** - Check if a collection already exists in database
 - **`GetCollectionNames`** - Get all collections names in database
 - **`DropCollection`** - Delete all documents, all indexes and the collection reference on database
 
