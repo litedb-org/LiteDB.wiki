@@ -2,7 +2,7 @@ LiteDB is an ACID (Atomicity, Consistency, Isolation, Durability) database, so y
 
 ### Journaling
 
-In v4, there is no more external journal file. Dirty pages are saved first in extended area on same data file, but after ends used position. With this change, LiteDB runs faster because there are no 2 files to open/lock/close. Working with a single file is better than works with two.
+In v4, there is no more external journal file. Dirty pages are saved first in extended area on same data file, but after ends used position. With this change, LiteDB runs faster because there are no 2 files to open/lock/close. Working with a single file is better than working with two.
 
 To guarantee data integrity and fail tolerance, LiteDB use this extended area in your file to write all changes before write on right data position.
 
