@@ -1,12 +1,12 @@
-LiteDB is an ACID (Atomicity, Consistency, Isolation, Durability) database, so your data operations are always consistent across concurrency access.
+LiteDB is an ACID (Atomicity, Consistency, Isolation, Durability) database, so your data operations are always consistent across concurrent read/write operations.
 
 ### Journaling
 
-In v4, there is no more external journal file. Dirty pages are saved first in extended area on same data file, but after ends used position. With this change, LiteDB runs faster because there are no 2 files to open/lock/close. Working with a single file is better than working with two.
+In v4, there is no more external journal file. Dirty pages are first saved in an extended area in the same data file, but past the end of the main data pages. With this change, LiteDB runs faster because there are no longer 2 files to open/lock/close. Working with a single file is better than working with two.
 
-To guarantee data integrity and fail tolerance, LiteDB use this extended area in your file to write all changes before write on right data position.
+To guarantee data integrity and fault tolerance, LiteDB uses this extended area in your database file to write all changes before writing to the target location.
 
-Journaling is enabled by default. You can disable on string connection to get a fast write operations with some risk!
+Journaling is enabled by default. You can disable it in the string connection for faster write operations but with some risk!
 
 ```C#
 var db = new LiteDatabase("filename=mydata.db; journal=false");
@@ -14,4 +14,4 @@ var db = new LiteDatabase("filename=mydata.db; journal=false");
 
 ### Recovery
 
-When engine are writing pages into disk, datafile are not integrity. If any problem occurs during this write operation, in next access database engine must do recovery process to back to last integrity state (before starts writing). This process uses journal pages written in same disk after used area. After restore this pages to original position (backing disk to original state before stat writing) this extended area are shrinked.
+While the engine is writing pages to disk the datafile's integrity is compromised. If any problem occurs during this write operation the database engine will run a recovery process when the datafile is next accessed. This brings the datafile back to its last good state (before the failed write operation). This process uses journal pages written in the same datafile after the used area. After these pages are restored to their original position, and so the datafile is restored, then this extended area is shrunk.
