@@ -6,7 +6,7 @@ Query filter document inside a collection in three ways:
 
 ### Query implementations
 
-`Query` is an static class that creates query criteria. Each method a different criteria operation that can be used to query documents.
+`Query` is a static class that creates a query criteria. Each method represents a different criteria operation that can be used to query documents.
 
 - **`Query.All`** - Returns all documents. Can be specified an index field to read in ascending or descending index order.
 - **`Query.EQ`** - Find document are equals (==) to value.
