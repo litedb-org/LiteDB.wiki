@@ -9,7 +9,7 @@ In second option (thread-safe), LiteDB controls concurrency using `ReaderWriterL
 
 ## Recommendation
 
-Single instance is much faster than multi instances. In multi instances environment, each instance must do expensive data file operations: open, lock, unlock, read, close. Also, each instance has its own cache control and, if used only for a single operation, will discard all cached pages on close of datafile. In single instance, all pages in cache are shared between all read threads.
+Single instance (second option) is much faster than multi instances. In multi instances environment, each instance must do expensive data file operations: open, lock, unlock, read, close. Also, each instance has its own cache control and, if used only for a single operation, will discard all cached pages on close of datafile. In single instance, all pages in cache are shared between all read threads.
 
 If your application works in a single process (like mobile apps, asp.net websites) prefer to use a single database instance and share across all threads.
 
