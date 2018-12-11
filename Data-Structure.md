@@ -12,7 +12,7 @@ LiteDB stores data as documents, which are JSON-like field and value pairs. Docu
 ```
 
 - `_id` contains document primary key - an unique value in collection
-- `name` containts an embedded document with `first` and `last` fields
+- `name` contains an embedded document with `first` and `last` fields
 - `age` contains a `Int32` value
 - `salary` contains a `Double` value
 - `createDate` contains a `DateTime` value
