@@ -1,1 +1,0 @@
-## This is Elektro-SPID3R
