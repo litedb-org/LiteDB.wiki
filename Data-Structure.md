@@ -11,7 +11,7 @@ LiteDB stores data as documents, which are JSON-like field and value pairs. Docu
 }
 ```
 
-- `_id` contains document primary key - an unique value in collection
+- `_id` contains document primary key - a unique value in collection
 - `name` contains an embedded document with `first` and `last` fields
 - `age` contains a `Int32` value
 - `salary` contains a `Double` value
@@ -63,7 +63,7 @@ To serialize a document to JSON, LiteDB uses an extended version of JSON so as n
 |MinValue      |`{ "$minValue": "1" }`                                |                                   |
 |MaxValue      |`{ "$maxValue": "1" }`                                |                                   |
 
-LiteDB implements JSON in its `JsonSerializer` static class. Serialize and deserialize only accepts `BsonValue`s as input/output. If you want convert your object type to a BsonValue, you need use a `BsonMapper`.
+LiteDB implements JSON in its `JsonSerializer` static class. Serialize and deserialize only accepts `BsonValue`s as input/output. If you want to convert your object type to a BsonValue, you need use a `BsonMapper`.
 
 ```C#
 var customer = new Customer { Id = 1, Name = "John Doe" };
