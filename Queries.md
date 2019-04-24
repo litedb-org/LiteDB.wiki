@@ -39,7 +39,7 @@ var results = col.Find(Query.GT("Products[*].Price", 100))
 var results = col.Find(Query.Where("Name", name => name.AsString.Length > 20));
 
 // get last added 100 objects of the collection
-var results = collection.Find(Query.All(Query.Descending)), limit: 100);
+var results = collection.Find(Query.All(Query.Descending), limit: 100);
 
 // find top 100 oldest persons aged between 20 and 30
 var results = col.Find(Query.And(Query.All("Age", Query.Descending), Query.Between("Age", 20, 30)), limit: 100);
