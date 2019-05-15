@@ -89,7 +89,7 @@ LiteDB will respect if your `Products` field are null or empty list when restore
 In v4, this include process occurs on BsonDocument engine level. That also support any level of include, just using `Path` syntax:
 
 ```C#
-db.Find("orders", Query.All(), new string[] { "$.Customer", "$.Products[*]" });
+orders.Include(new string[] { "$.Customer", "$.Products[*]" });
 ```
 
 If you are using in `LiteCollection` or `Repository` you can use Linq syntax too:
