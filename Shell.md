@@ -78,7 +78,7 @@ Syntax: `db.<collection>.<command>`
     - `db.customer.find limit 10`
     - `db.customer.find Name = "John Doe"`
     - `db.customer.find Age between [20, 40]`
-    - `db.customer.find Name LIKE "John" and Age > 30`
+    - `db.customer.find Name like "John" and Age > 30`
     - `db.customer.find skip 10 limit 10 includes $.Orders[*]`
 
 - **`select [path|expr] as Name1, [path|expr] [where <filter>][skip N][limit M][include p0, p1, ..]`** - Find and transform documents
