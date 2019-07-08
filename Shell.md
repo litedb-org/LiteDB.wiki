@@ -118,4 +118,4 @@ Syntax: `db.<command>`
 
 - **`userversion [N]`** - Get/Set user database file version
 
-- **`shrink [password]`** - Reduce database removing empty pages and change password (optional). If password was not provide, new datafile will be not encrypted.
+- **`shrink [password]`** - Reduce database removing empty pages and change password (optional). If password was not provided, new datafile will be not encrypted.
