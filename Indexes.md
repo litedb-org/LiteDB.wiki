@@ -30,9 +30,9 @@ However it won't be created if Custom types are used in Id property.
 
 ### EnsureIndex()
 
-Indexes are created via `EnsureIndex`. This instance method ensures an index: create the index if it does not exist or do nothing if already exists. In v4 there is no more re-create index in change definition. If you want re-create an index you must drop before and runs `EnsureIndex` again.
+Indexes are created via `EnsureIndex`. This instance method ensures an index: creates the index if it does not exist or does nothing if already exists. In v4 the indices are not re-created automatically anymore when the definition changes. In case you would change the definition of an index, you have to drop it first, then call `EnsureIndex` again.
 
-Indexes are identified by document field name. LiteDB only supports 1 field per index, but this field can be any BSON type, even an embedded document.
+Indexes are identified by document field name. LiteDB supports only 1 field per index, but this field can be any BSON type, even an embedded document.
 
 ```JS
 {
@@ -53,7 +53,7 @@ Indexes are identified by document field name. LiteDB only supports 1 field per 
 
 ### MultiKey Index
 
-When you create an index in a array type field, all values are included on index keys and you can search for any value.
+When you create an index in an array type field, all values are included on index keys and you can search for any value.
 
 ```C#
 public class Customer
