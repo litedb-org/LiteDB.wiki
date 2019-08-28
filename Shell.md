@@ -55,10 +55,10 @@ Syntax: `db.<collection>.<command>`
 - **`dropIndex <field|name>`** - Drop an index
     - `db.customers.dropIndex Name`
 
-- **`drop`** - Drop a collection and all documents inside. Return false in not exists
+- **`drop`** - Drop a collection and all documents inside. Return false if not exists
     - `db.customer.drop`
 
-- **`rename`** - Rename a collection. Return true if success or false in an error occurs
+- **`rename`** - Rename a collection. Return true if success or false if an error occurs
     - `db.customer.rename my_customers`
 
 - **`count <filter>`** - Count documents with defined filter. See `<filter>` syntax below
