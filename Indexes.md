@@ -30,7 +30,7 @@ However it won't be created if Custom types are used in Id property.
 
 ### EnsureIndex()
 
-Indexes are created via `EnsureIndex`. This instance method ensures an index: creates the index if it does not exist or does nothing if already exists. In v4 the indices are not re-created automatically anymore when the definition changes. In case you would change the definition of an index, you have to drop it first, then call `EnsureIndex` again.
+Indexes are created via `EnsureIndex`. This instance method ensures an index: creates the index if it does not exist or does nothing if already exists. In v4 the indexes are not re-created automatically anymore when the definition changes. In case you would change the definition of an index, you have to drop it first, then call `EnsureIndex` again.
 
 Indexes are identified by document field name. LiteDB supports only 1 field per index, but this field can be any BSON type, even an embedded document.
 
