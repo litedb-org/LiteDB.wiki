@@ -1,3 +1,7 @@
+---
+> **This documentation is valid only for `v4.x` version**.
+---
+
 > There is **no datafile changes** from LiteDB v3 to v4. You can use same database file!
 
 To upgrade your datafile from LiteDB v2, you can use "upgrade=true" in connection string. Like this:
