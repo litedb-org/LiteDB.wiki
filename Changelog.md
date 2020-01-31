@@ -1,3 +1,7 @@
+---
+> **This documentation is valid only for `v4.x` version**.
+---
+
 # LiteDB v4 released
 
 ## New Features
