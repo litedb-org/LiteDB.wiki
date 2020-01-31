@@ -1,3 +1,7 @@
+---
+> **This documentation is valid only for `v4.x` version**.
+---
+
 LiteDB project has a simple console application (LiteDB.Shell.exe) that can be used to work with your databases. It's very useful to see, update and test your data.
 
 In v4, LiteDB back shell command support into `LiteDB.dll`, so now shell commands are part of LiteDB (not only an external tool).
