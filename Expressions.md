@@ -1,3 +1,6 @@
+---
+> **This documentation is valid only for `v4.x` version**.
+---
 
 Expressions are path or formulas to access and modify your document data. Based on JSON path article (http://goessner.net/articles/JsonPath/), LiteDB support a near syntax to navigate in a single document. Path always returns an `IEnumerable<BsonValue>` in any case.
 
