@@ -1,3 +1,7 @@
+---
+> **This documentation is valid only for `v4.x` version**.
+---
+
 LiteDB v4 target 3 platforms in Nuget:
 
 - .NET 3.5 - For Unity3D
