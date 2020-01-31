@@ -1,3 +1,7 @@
+---
+> **This documentation is valid only for `v4.x` version**.
+---
+
 LiteDB improves search performance by using indexes on document fields. Each index stores the value of a specific field ordered by the value (and type) of the field. Without an index, LiteDB must execute a query using a full document scan. Full document scans are inefficient because LiteDB must deserialize all documents to test each one by one.
 
 ### Index Implementation
