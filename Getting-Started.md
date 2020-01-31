@@ -1,3 +1,7 @@
+---
+> **This documentation is valid only for `v4.x` version**.
+---
+
 LiteDB is a simple, fast and lightweight embedded .NET document database. LiteDB was inspired by the MongoDB database and its API is very similar to MongoDB's official .NET API.
 
 ### How to install
