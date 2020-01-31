@@ -2,7 +2,9 @@
 
 Welcome to LiteDB documentation Wiki pages. Here you will find all information you need to know better LiteDB and how you can work.
 
-> This documentation is for `v4.x` version.
+---
+> **This documentation is valid only for `v4.x` version**.
+---
 
 #### Table of Content
 
