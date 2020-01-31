@@ -1,3 +1,7 @@
+---
+> **This documentation is valid only for `v4.x` version**.
+---
+
 LiteDatabase can be initialized using a string connection, with `key1=value1; key2=value2; ...` syntax. If there are no `;` in your connection string, LiteDB assumes that your connection string is the Filename key. Keys are case insensitive.
 
 ### Options
