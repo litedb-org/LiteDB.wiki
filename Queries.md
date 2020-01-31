@@ -1,3 +1,7 @@
+---
+> **This documentation is valid only for `v4.x` version**.
+---
+
 Query filter document inside a collection in three ways:
 
 - Indexed based search (best option). See [Indexes](Indexes)
