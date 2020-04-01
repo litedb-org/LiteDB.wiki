@@ -40,7 +40,7 @@ Files are identified by an `_id` string value, with following rules:
 - Starts with a letter, number, `_`, `-`, `$`, `@`, `!`, `+`, `%`, `;` or `.`
 - If contains a `/`, must be sequence with chars above 
 
-To better organize many files, you can use `_id` as a `directory/file_id`. This will be a great solution to quickly find all files in a directory using the `Find` method. The is derived from the filename.
+To better organize many files, you can use `_id` as a `directory/file_id`. This will be a great solution to quickly find all files in a directory using the `Find` method. The `mimetype` is derived from the filename.
 
 Example: `$/photos/2014/picture-01.jpg`
 
