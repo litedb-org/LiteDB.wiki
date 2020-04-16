@@ -45,7 +45,6 @@ In addition to basic BSON types, `BsonMapper` maps others .NET types to BSON dat
 |`Char`, `Enum`                     |String        |
 |`IList<T>`                         |Array         |
 |`T[]`                              |Array         |
-|`NameValueCollection`              |Document      |
 |`IDictionary<K,T>`                 |Document      |
 |Any other .NET type                |Document      |
 
