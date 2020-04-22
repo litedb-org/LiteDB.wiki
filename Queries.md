@@ -58,7 +58,7 @@ In all queries:
 
 ### Find(), FindById(), FindOne() and FindAll()
 
-Collections are 4 ways to return documents:
+Collections have 4 ways to return documents:
 
 - **`FindAll`**: Returns all documents on collection
 - **`FindOne`**: Returns `FirstOrDefault` result of `Find()`
