@@ -39,8 +39,8 @@ LiteDB uses only a subset of [BSON data types](http://bsonspec.org/spec.html). S
 |Double    |`System.Double`                                             |
 |Decimal   |`System.Decimal`                                            |
 |String    |`System.String`                                             |
-|Document  |`System.Collection.Generic.Dictionary<string, BsonValue>`   |
-|Array     |`System.Collection.Generic.List<BsonValue>`                 |
+|Document  |`System.Collections.Generic.Dictionary<string, BsonValue>`   |
+|Array     |`System.Collections.Generic.List<BsonValue>`                 |
 |Binary    |`System.Byte[]`                                             |
 |ObjectId  |`LiteDB.ObjectId`                                           |
 |Guid      |`System.Guid`                                               |
